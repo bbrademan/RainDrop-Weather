@@ -28,19 +28,16 @@ The service reads its normal `.env`. `baselineEToData/Baseline_ETo_Data.bin` mus
 
 ## Smoke Profile
 
-The bounded smoke profile exercises the default Apple provider, Open-Meteo, and Bright Sky/DWD across representative locations. It tests current weather, forecast, historical weather, all adjustment methods, the compact sensor endpoint, baseline ETo, malformed requests, and basic legacy route compatibility. The full profile exercises every legacy route in the controller's query-string response format.
+The bounded smoke profile exercises the default Xweather provider, Open-Meteo, and Bright Sky/DWD across representative locations. It tests current weather, forecast, historical weather, all adjustment methods, the compact sensor endpoint, baseline ETo, malformed requests, and basic legacy route compatibility. The full profile exercises every legacy route in the controller's query-string response format.
 
 ```bash
 npm run test:weather-smoke
 ```
 
-The default provider case is skipped when the Apple WeatherKit environment is incomplete. For production validation, configure:
+The default provider case is skipped when no Xweather key is configured. For validation, set a test account's key:
 
 ```text
-APPLE_PRIVATE_KEY
-APPLE_KEY_ID
-APPLE_TEAM_ID
-APPLE_SERVICE_ID
+XWEATHER_API_KEY=CLIENT_ID:CLIENT_SECRET
 ```
 
 ## Full Profile
@@ -55,7 +52,7 @@ Keyed providers run only when their corresponding variables exist:
 
 | Provider | Required environment |
 | --- | --- |
-| Apple | `APPLE_PRIVATE_KEY`, `APPLE_KEY_ID`, `APPLE_TEAM_ID`, `APPLE_SERVICE_ID` |
+| Xweather | `XWEATHER_API_KEY` |
 | AccuWeather | `ACCUWEATHER_API_KEY` |
 | OpenWeather | `OWM_API_KEY` |
 | Pirate Weather | `PIRATEWEATHER_API_KEY` |
@@ -178,7 +175,7 @@ This checks the graceful-shutdown path used by `docker stop` and systemd. It doe
 Before deploying a release:
 
 1. Run the deterministic tests, type check, and production build from a clean `npm ci` installation.
-2. Run the default-provider smoke profile with the production Apple WeatherKit credentials.
+2. Run the default-provider smoke profile with a test Xweather key.
 3. Run the Open-Meteo and DWD full profiles. Treat provider HTTP 5xx responses as upstream failures, but rerun before deployment.
 4. Run the synthetic local-PWS profile, `npm run test:local-forecast`, and the persistence shutdown check.
 5. Require GitHub's amd64 and arm64 Docker jobs to pass; the Docker build generates and packages the baseline ETo data.

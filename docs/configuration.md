@@ -1,6 +1,6 @@
 # Configuration
 
-The service loads environment variables from the process environment and an optional `.env` file. Start with the repository's `.env.example`; never commit real API keys or Apple private keys.
+The service loads environment variables from the process environment and an optional `.env` file. Start with the repository's `.env.example`; never commit real API keys.
 
 ## Server
 
@@ -15,7 +15,7 @@ The service loads environment variables from the process environment and an opti
 
 | Provider | `WEATHER_PROVIDER` | Credential variables |
 | --- | --- | --- |
-| Apple WeatherKit | `Apple` | `APPLE_PRIVATE_KEY`, `APPLE_KEY_ID`, `APPLE_TEAM_ID`, `APPLE_SERVICE_ID` |
+| Xweather | `XW` | Normally the owner's own `CLIENT_ID:CLIENT_SECRET` in the request's `wto` `key`; optional server-wide `XWEATHER_API_KEY` |
 | Open-Meteo | `OpenMeteo` | None |
 | DWD / Bright Sky | `DWD` | None; German locations only |
 | AccuWeather | `AW` | `ACCUWEATHER_API_KEY` |
@@ -24,7 +24,7 @@ The service loads environment variables from the process environment and an opti
 | Weather Underground PWS | `WU` | Station ID and key normally arrive in the request's `wto` parameter |
 | Locally streamed PWS | `local` | Enable the upload route with `PWS=WU` |
 
-If `WEATHER_PROVIDER` is missing or unrecognized, the service selects Apple. Self-hosted installations without Apple credentials should explicitly select `OpenMeteo` or another configured provider.
+If `WEATHER_PROVIDER` is missing or unrecognized, the service selects Xweather (`XW`), which needs a key from the controller or `XWEATHER_API_KEY`. Self-hosted installations without Xweather credentials should explicitly select `OpenMeteo` or another configured provider.
 
 `PWS_WEATHER_PROVIDER` selects the provider used when a request contains a PWS station ID; it defaults to `WU`.
 
@@ -50,10 +50,10 @@ per-controller provider selection and WU station credentials. When both sources
 resolve to the same provider, the service reuses its original result and request
 credentials.
 
-Supported override values are `OpenMeteo`, `DWD`, `Apple`, `OWM`, `AW`, and `PW`.
+Supported override values are `OpenMeteo`, `DWD`, `XW`, `OWM`, `AW`, and `PW`.
 Use these exact short IDs; long names such as `AccuWeather` are not aliases.
 `OWM`, `AW`, and `PW` require their respective server API keys from the table
-above. Apple requires its normal server-side WeatherKit credentials; DWD retains
+above, and `XW` requires `XWEATHER_API_KEY`; DWD retains
 its geographic coverage limits. A separate forecast provider never receives the
 controller's main-provider key or station ID.
 
