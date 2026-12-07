@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // RainDrop: one-off probe of the Xweather endpoints used by the XW weather provider.
 // Saves the raw responses (with credentials removed) to probe-output/ so the provider
-// can be checked against real data. Costs about 25 Xweather accesses.
+// can be checked against real data. Costs 9 Xweather accesses.
 //
 // Usage (from the RainDrop-Weather folder):
 //   node tools/xweather-probe.mjs [lat,lon]
@@ -32,10 +32,9 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())
 const today = new Date();
 const daysAgo = n => { const d = new Date(today); d.setDate(d.getDate() - n); return ymd(d); };
 
+// The same three requests the XW provider makes (7 + 1 + 1 = 9 accesses).
 const probes = [
-	["summary_to_today", `conditions/summary/${loc}`, `from=${daysAgo(7)}&to=${ymd(today)}`],
-	["summary_to_yesterday", `conditions/summary/${loc}`, `from=${daysAgo(7)}&to=${daysAgo(1)}`],
-	["summary_relative", `conditions/summary/${loc}`, `from=-7days&to=now`],
+	["summary", `conditions/summary/${loc}`, `from=${daysAgo(7)}&to=${daysAgo(1)}&plimit=7`],
 	["conditions", `conditions/${loc}`, `plimit=1`],
 	["forecasts", `forecasts/${loc}`, `filter=day&limit=7`],
 ];

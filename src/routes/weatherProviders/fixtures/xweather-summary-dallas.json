@@ -1,0 +1,2605 @@
+{
+ "success": true,
+ "error": null,
+ "response": [
+  {
+   "loc": {
+    "lat": 32.78,
+    "long": -96.8
+   },
+   "place": {
+    "name": "dallas",
+    "state": "tx",
+    "country": "us"
+   },
+   "periods": [
+    {
+     "timestamp": 1796018400,
+     "dateTimeISO": "2026-11-30T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796101200,
+      "maxDateTimeISO": "2026-11-30T23:00:00-06:00",
+      "minTimestamp": 1796018400,
+      "minDateTimeISO": "2026-11-30T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 15.59,
+      "minC": 4.26,
+      "avgC": 10.08,
+      "maxF": 60.06,
+      "minF": 39.66,
+      "avgF": 50.15,
+      "maxTimestamp": 1796072400,
+      "maxDateTimeISO": "2026-11-30T15:00:00-06:00",
+      "minTimestamp": 1796043600,
+      "minDateTimeISO": "2026-11-30T07:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 15.59,
+      "minC": 4.26,
+      "avgC": 10.08,
+      "maxF": 60.06,
+      "minF": 39.66,
+      "avgF": 50.15,
+      "maxTimestamp": 1796072400,
+      "maxDateTimeISO": "2026-11-30T15:00:00-06:00",
+      "minTimestamp": 1796043600,
+      "minDateTimeISO": "2026-11-30T07:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 12.88,
+      "minC": 1.31,
+      "avgC": 8.11,
+      "maxF": 55.18,
+      "minF": 34.36,
+      "avgF": 46.6,
+      "maxTimestamp": 1796065200,
+      "maxDateTimeISO": "2026-11-30T13:00:00-06:00",
+      "minTimestamp": 1796040000,
+      "minDateTimeISO": "2026-11-30T06:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 2.4,
+      "minC": 0.69,
+      "avgC": 1.28,
+      "maxF": 36.32,
+      "minF": 33.25,
+      "avgF": 34.31,
+      "maxTimestamp": 1796054400,
+      "maxDateTimeISO": "2026-11-30T10:00:00-06:00",
+      "minTimestamp": 1796068800,
+      "minDateTimeISO": "2026-11-30T14:00:00-06:00"
+     },
+     "humidity": {
+      "max": 77.95,
+      "min": 37.54,
+      "avg": 56.17,
+      "maxTimestamp": 1796043600,
+      "maxDateTimeISO": "2026-11-30T07:00:00-06:00",
+      "minTimestamp": 1796068800,
+      "minDateTimeISO": "2026-11-30T14:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 5.35,
+      "minKTS": 0,
+      "avgKTS": 2.76,
+      "maxKPH": 9.9,
+      "minKPH": 0,
+      "avgKPH": 5.12,
+      "maxMPH": 6.15,
+      "minMPH": 0,
+      "avgMPH": 3.18,
+      "maxMPS": 2.75,
+      "minMPS": 0,
+      "avgMPS": 1.42,
+      "maxTimestamp": 1796076000,
+      "maxDateTimeISO": "2026-11-30T16:00:00-06:00",
+      "minTimestamp": 1796036400,
+      "minDateTimeISO": "2026-11-30T05:00:00-06:00",
+      "maxDirDEG": 162,
+      "maxDir": "SSE",
+      "minDirDEG": 124,
+      "minDir": "SE"
+     },
+     "windGust": {
+      "maxKTS": 10.19,
+      "minKTS": 0.25,
+      "avgKTS": 5.23,
+      "maxKPH": 18.88,
+      "minKPH": 0.47,
+      "avgKPH": 9.69,
+      "maxMPH": 11.73,
+      "minMPH": 0.29,
+      "avgMPH": 6.02,
+      "maxMPS": 5.24,
+      "minMPS": 0.13,
+      "avgMPS": 2.69,
+      "maxTimestamp": 1796072400,
+      "maxDateTimeISO": "2026-11-30T15:00:00-06:00",
+      "minTimestamp": 1796036400,
+      "minDateTimeISO": "2026-11-30T05:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 0,
+      "minMM": 0,
+      "avgMM": 0,
+      "totalMM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796018400,
+      "maxDateTimeISO": "2026-11-30T00:00:00-06:00",
+      "minTimestamp": 1796018400,
+      "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796018400,
+      "maxDateTimeISO": "2026-11-30T00:00:00-06:00",
+      "minTimestamp": 1796018400,
+      "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796018400,
+      "maxDateTimeISO": "2026-11-30T00:00:00-06:00",
+      "minTimestamp": 1796018400,
+      "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1024.9,
+      "minMB": 1018,
+      "avgMB": 1021.7,
+      "maxIN": 30.27,
+      "minIN": 30.06,
+      "avgIN": 30.17,
+      "maxTimestamp": 1796050800,
+      "maxDateTimeISO": "2026-11-30T09:00:00-06:00",
+      "minTimestamp": 1796101200,
+      "minDateTimeISO": "2026-11-30T23:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 15.823,
+      "avgKM": 15.971,
+      "maxMI": 9.942,
+      "minMI": 9.832,
+      "avgMI": 9.924,
+      "maxTimestamp": 1796029200,
+      "maxDateTimeISO": "2026-11-30T03:00:00-06:00",
+      "minTimestamp": 1796032800,
+      "minDateTimeISO": "2026-11-30T04:00:00-06:00"
+     },
+     "sky": {
+      "max": 44,
+      "min": 0,
+      "avg": 7.9016978193146,
+      "maxTimestamp": 1796072400,
+      "maxDateTimeISO": "2026-11-30T15:00:00-06:00",
+      "minTimestamp": 1796025600,
+      "minDateTimeISO": "2026-11-30T02:00:00-06:00",
+      "coded": [
+       {
+        "code": "FW",
+        "timestamp": 1796018400,
+        "dateTimeISO": "2026-11-30T00:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796025600,
+        "dateTimeISO": "2026-11-30T02:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796040000,
+        "dateTimeISO": "2026-11-30T06:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796058000,
+        "dateTimeISO": "2026-11-30T11:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796072400,
+        "dateTimeISO": "2026-11-30T15:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796076000,
+        "dateTimeISO": "2026-11-30T16:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796079600,
+        "dateTimeISO": "2026-11-30T17:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796083200,
+        "dateTimeISO": "2026-11-30T18:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796086800,
+        "dateTimeISO": "2026-11-30T19:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796090400,
+        "dateTimeISO": "2026-11-30T20:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Mostly Sunny",
+      "primary": "Mostly Sunny",
+      "primaryCoded": "::FW",
+      "icon": "fair.png",
+      "coded": [
+       {
+        "code": "::FW",
+        "timestamp": 1796018400,
+        "dateTimeISO": "2026-11-30T00:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796025600,
+        "dateTimeISO": "2026-11-30T02:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796040000,
+        "dateTimeISO": "2026-11-30T06:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796058000,
+        "dateTimeISO": "2026-11-30T11:00:00-06:00"
+       },
+       {
+        "code": "::SC",
+        "timestamp": 1796072400,
+        "dateTimeISO": "2026-11-30T15:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796076000,
+        "dateTimeISO": "2026-11-30T16:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796079600,
+        "dateTimeISO": "2026-11-30T17:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796083200,
+        "dateTimeISO": "2026-11-30T18:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796086800,
+        "dateTimeISO": "2026-11-30T19:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796090400,
+        "dateTimeISO": "2026-11-30T20:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 592,
+      "minWM2": 0,
+      "avgWM2": 149,
+      "totalWM2": 3564,
+      "maxTimestamp": 1796061600,
+      "maxDateTimeISO": "2026-11-30T12:00:00-06:00",
+      "minTimestamp": 1796018400,
+      "minDateTimeISO": "2026-11-30T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 592,
+       "minWM2": 0,
+       "avgWM2": 149,
+       "totalWM2": 3564,
+       "maxTimestamp": 1796061600,
+       "maxDateTimeISO": "2026-11-30T12:00:00-06:00",
+       "minTimestamp": 1796018400,
+       "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 900,
+       "minWM2": 0,
+       "avgWM2": 281,
+       "totalWM2": 6753,
+       "maxTimestamp": 1796061600,
+       "maxDateTimeISO": "2026-11-30T12:00:00-06:00",
+       "minTimestamp": 1796018400,
+       "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 70,
+       "minWM2": 0,
+       "avgWM2": 23,
+       "totalWM2": 547,
+       "maxTimestamp": 1796061600,
+       "maxDateTimeISO": "2026-11-30T12:00:00-06:00",
+       "minTimestamp": 1796018400,
+       "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 3,
+      "min": 0,
+      "avg": 0.5,
+      "maxTimestamp": 1796061600,
+      "maxDateTimeISO": "2026-11-30T12:00:00-06:00",
+      "minTimestamp": 1796018400,
+      "minDateTimeISO": "2026-11-30T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 1009.1,
+      "minMB": 1002.3,
+      "avgMB": 1006.1,
+      "maxIN": 29.8,
+      "minIN": 29.6,
+      "avgIN": 29.71,
+      "maxTimestamp": 1796050800,
+      "maxDateTimeISO": "2026-11-30T09:00:00-06:00",
+      "minTimestamp": 1796101200,
+      "minDateTimeISO": "2026-11-30T23:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1024.2,
+      "minMB": 1017.4,
+      "avgMB": 1021.2,
+      "maxIN": 30.25,
+      "minIN": 30.04,
+      "avgIN": 30.16,
+      "maxTimestamp": 1796050800,
+      "maxDateTimeISO": "2026-11-30T09:00:00-06:00",
+      "minTimestamp": 1796101200,
+      "minDateTimeISO": "2026-11-30T23:00:00-06:00"
+     }
+    },
+    {
+     "timestamp": 1796104800,
+     "dateTimeISO": "2026-12-01T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796187600,
+      "maxDateTimeISO": "2026-12-01T23:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 21.67,
+      "minC": 5.05,
+      "avgC": 13.36,
+      "maxF": 71.01,
+      "minF": 41.09,
+      "avgF": 56.05,
+      "maxTimestamp": 1796158800,
+      "maxDateTimeISO": "2026-12-01T15:00:00-06:00",
+      "minTimestamp": 1796126400,
+      "minDateTimeISO": "2026-12-01T06:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 21.67,
+      "minC": 5.05,
+      "avgC": 13.36,
+      "maxF": 71.01,
+      "minF": 41.09,
+      "avgF": 56.05,
+      "maxTimestamp": 1796158800,
+      "maxDateTimeISO": "2026-12-01T15:00:00-06:00",
+      "minTimestamp": 1796126400,
+      "minDateTimeISO": "2026-12-01T06:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 18.01,
+      "minC": 6.11,
+      "avgC": 11.91,
+      "maxF": 64.42,
+      "minF": 43,
+      "avgF": 53.44,
+      "maxTimestamp": 1796155200,
+      "maxDateTimeISO": "2026-12-01T14:00:00-06:00",
+      "minTimestamp": 1796130000,
+      "minDateTimeISO": "2026-12-01T07:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 10.56,
+      "minC": 1.2,
+      "avgC": 6.42,
+      "maxF": 51,
+      "minF": 34.16,
+      "avgF": 43.56,
+      "maxTimestamp": 1796169600,
+      "maxDateTimeISO": "2026-12-01T18:00:00-06:00",
+      "minTimestamp": 1796112000,
+      "minDateTimeISO": "2026-12-01T02:00:00-06:00"
+     },
+     "humidity": {
+      "max": 80.31,
+      "min": 48.17,
+      "avg": 64.06,
+      "maxTimestamp": 1796137200,
+      "maxDateTimeISO": "2026-12-01T09:00:00-06:00",
+      "minTimestamp": 1796158800,
+      "minDateTimeISO": "2026-12-01T15:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 7.97,
+      "minKTS": 2.71,
+      "avgKTS": 4.25,
+      "maxKPH": 14.76,
+      "minKPH": 5.02,
+      "avgKPH": 7.87,
+      "maxMPH": 9.17,
+      "minMPH": 3.12,
+      "avgMPH": 4.89,
+      "maxMPS": 4.1,
+      "minMPS": 1.39,
+      "avgMPS": 2.19,
+      "maxTimestamp": 1796144400,
+      "maxDateTimeISO": "2026-12-01T11:00:00-06:00",
+      "minTimestamp": 1796187600,
+      "minDateTimeISO": "2026-12-01T23:00:00-06:00",
+      "maxDirDEG": 188,
+      "maxDir": "S",
+      "minDirDEG": 163,
+      "minDir": "SSE"
+     },
+     "windGust": {
+      "maxKTS": 10.65,
+      "minKTS": 4.37,
+      "avgKTS": 6.94,
+      "maxKPH": 19.72,
+      "minKPH": 8.1,
+      "avgKPH": 12.85,
+      "maxMPH": 12.25,
+      "minMPH": 5.03,
+      "avgMPH": 7.98,
+      "maxMPS": 5.48,
+      "minMPS": 2.25,
+      "avgMPS": 3.57,
+      "maxTimestamp": 1796151600,
+      "maxDateTimeISO": "2026-12-01T13:00:00-06:00",
+      "minTimestamp": 1796173200,
+      "minDateTimeISO": "2026-12-01T19:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 0,
+      "minMM": 0,
+      "avgMM": 0,
+      "totalMM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796104800,
+      "maxDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796104800,
+      "maxDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796104800,
+      "maxDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1019,
+      "minMB": 1015,
+      "avgMB": 1017.6,
+      "maxIN": 30.09,
+      "minIN": 29.97,
+      "avgIN": 30.05,
+      "maxTimestamp": 1796104800,
+      "maxDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "minTimestamp": 1796158800,
+      "minDateTimeISO": "2026-12-01T15:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 15.684,
+      "avgKM": 15.937,
+      "maxMI": 9.942,
+      "minMI": 9.746,
+      "avgMI": 9.903,
+      "maxTimestamp": 1796126400,
+      "maxDateTimeISO": "2026-12-01T06:00:00-06:00",
+      "minTimestamp": 1796158800,
+      "minDateTimeISO": "2026-12-01T15:00:00-06:00"
+     },
+     "sky": {
+      "max": 81,
+      "min": 0,
+      "avg": 21.875,
+      "maxTimestamp": 1796169600,
+      "maxDateTimeISO": "2026-12-01T18:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "coded": [
+       {
+        "code": "CL",
+        "timestamp": 1796104800,
+        "dateTimeISO": "2026-12-01T00:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796108400,
+        "dateTimeISO": "2026-12-01T01:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796115600,
+        "dateTimeISO": "2026-12-01T03:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796169600,
+        "dateTimeISO": "2026-12-01T18:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Mostly Sunny",
+      "primary": "Mostly Sunny",
+      "primaryCoded": "::FW",
+      "icon": "fair.png",
+      "coded": [
+       {
+        "code": "::CL",
+        "timestamp": 1796104800,
+        "dateTimeISO": "2026-12-01T00:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796108400,
+        "dateTimeISO": "2026-12-01T01:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796115600,
+        "dateTimeISO": "2026-12-01T03:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796169600,
+        "dateTimeISO": "2026-12-01T18:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 590,
+      "minWM2": 0,
+      "avgWM2": 149,
+      "totalWM2": 3564,
+      "maxTimestamp": 1796148000,
+      "maxDateTimeISO": "2026-12-01T12:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 590,
+       "minWM2": 0,
+       "avgWM2": 148,
+       "totalWM2": 3564,
+       "maxTimestamp": 1796148000,
+       "maxDateTimeISO": "2026-12-01T12:00:00-06:00",
+       "minTimestamp": 1796104800,
+       "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 900,
+       "minWM2": 0,
+       "avgWM2": 285,
+       "totalWM2": 6838,
+       "maxTimestamp": 1796148000,
+       "maxDateTimeISO": "2026-12-01T12:00:00-06:00",
+       "minTimestamp": 1796104800,
+       "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 70,
+       "minWM2": 0,
+       "avgWM2": 22,
+       "totalWM2": 527,
+       "maxTimestamp": 1796148000,
+       "maxDateTimeISO": "2026-12-01T12:00:00-06:00",
+       "minTimestamp": 1796104800,
+       "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 3,
+      "min": 0,
+      "avg": 0.5,
+      "maxTimestamp": 1796148000,
+      "maxDateTimeISO": "2026-12-01T12:00:00-06:00",
+      "minTimestamp": 1796104800,
+      "minDateTimeISO": "2026-12-01T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 1003.7,
+      "minMB": 1000.1,
+      "avgMB": 1002.2,
+      "maxIN": 29.64,
+      "minIN": 29.53,
+      "avgIN": 29.6,
+      "maxTimestamp": 1796144400,
+      "maxDateTimeISO": "2026-12-01T11:00:00-06:00",
+      "minTimestamp": 1796158800,
+      "minDateTimeISO": "2026-12-01T15:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1018.8,
+      "minMB": 1015.1,
+      "avgMB": 1017.3,
+      "maxIN": 30.08,
+      "minIN": 29.98,
+      "avgIN": 30.04,
+      "maxTimestamp": 1796144400,
+      "maxDateTimeISO": "2026-12-01T11:00:00-06:00",
+      "minTimestamp": 1796158800,
+      "minDateTimeISO": "2026-12-01T15:00:00-06:00"
+     }
+    },
+    {
+     "timestamp": 1796191200,
+     "dateTimeISO": "2026-12-02T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796274000,
+      "maxDateTimeISO": "2026-12-02T23:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 22.81,
+      "minC": 12.89,
+      "avgC": 17,
+      "maxF": 73.06,
+      "minF": 55.2,
+      "avgF": 62.6,
+      "maxTimestamp": 1796248800,
+      "maxDateTimeISO": "2026-12-02T16:00:00-06:00",
+      "minTimestamp": 1796220000,
+      "minDateTimeISO": "2026-12-02T08:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 22.81,
+      "minC": 12.89,
+      "avgC": 17,
+      "maxF": 73.06,
+      "minF": 55.2,
+      "avgF": 62.6,
+      "maxTimestamp": 1796248800,
+      "maxDateTimeISO": "2026-12-02T16:00:00-06:00",
+      "minTimestamp": 1796220000,
+      "minDateTimeISO": "2026-12-02T08:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 20.85,
+      "minC": 12.71,
+      "avgC": 16.15,
+      "maxF": 69.53,
+      "minF": 54.88,
+      "avgF": 61.07,
+      "maxTimestamp": 1796245200,
+      "maxDateTimeISO": "2026-12-02T15:00:00-06:00",
+      "minTimestamp": 1796209200,
+      "minDateTimeISO": "2026-12-02T05:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 15.97,
+      "minC": 9.85,
+      "avgC": 13.51,
+      "maxF": 60.75,
+      "minF": 49.73,
+      "avgF": 56.32,
+      "maxTimestamp": 1796248800,
+      "maxDateTimeISO": "2026-12-02T16:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+     },
+     "humidity": {
+      "max": 92.24,
+      "min": 65.34,
+      "avg": 80.51,
+      "maxTimestamp": 1796220000,
+      "maxDateTimeISO": "2026-12-02T08:00:00-06:00",
+      "minTimestamp": 1796248800,
+      "minDateTimeISO": "2026-12-02T16:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 10.14,
+      "minKTS": 2.58,
+      "avgKTS": 4.96,
+      "maxKPH": 18.79,
+      "minKPH": 4.77,
+      "avgKPH": 9.19,
+      "maxMPH": 11.67,
+      "minMPH": 2.96,
+      "avgMPH": 5.71,
+      "maxMPS": 5.22,
+      "minMPS": 1.33,
+      "avgMPS": 2.55,
+      "maxTimestamp": 1796270400,
+      "maxDateTimeISO": "2026-12-02T22:00:00-06:00",
+      "minTimestamp": 1796223600,
+      "minDateTimeISO": "2026-12-02T09:00:00-06:00",
+      "maxDirDEG": 150,
+      "maxDir": "SSE",
+      "minDirDEG": 151,
+      "minDir": "SSE"
+     },
+     "windGust": {
+      "maxKTS": 13.04,
+      "minKTS": 5.02,
+      "avgKTS": 8.54,
+      "maxKPH": 24.14,
+      "minKPH": 9.29,
+      "avgKPH": 15.81,
+      "maxMPH": 15,
+      "minMPH": 5.77,
+      "avgMPH": 9.82,
+      "maxMPS": 6.71,
+      "minMPS": 2.58,
+      "avgMPS": 4.39,
+      "maxTimestamp": 1796274000,
+      "maxDateTimeISO": "2026-12-02T23:00:00-06:00",
+      "minTimestamp": 1796202000,
+      "minDateTimeISO": "2026-12-02T03:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 0,
+      "minMM": 0,
+      "avgMM": 0,
+      "totalMM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796191200,
+      "maxDateTimeISO": "2026-12-02T00:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796191200,
+      "maxDateTimeISO": "2026-12-02T00:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796191200,
+      "maxDateTimeISO": "2026-12-02T00:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1019,
+      "minMB": 1013,
+      "avgMB": 1016.1,
+      "maxIN": 30.09,
+      "minIN": 29.91,
+      "avgIN": 30.01,
+      "maxTimestamp": 1796216400,
+      "maxDateTimeISO": "2026-12-02T07:00:00-06:00",
+      "minTimestamp": 1796248800,
+      "minDateTimeISO": "2026-12-02T16:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 12.814,
+      "avgKM": 15.592,
+      "maxMI": 9.942,
+      "minMI": 7.962,
+      "avgMI": 9.688,
+      "maxTimestamp": 1796245200,
+      "maxDateTimeISO": "2026-12-02T15:00:00-06:00",
+      "minTimestamp": 1796223600,
+      "minDateTimeISO": "2026-12-02T09:00:00-06:00"
+     },
+     "sky": {
+      "max": 100,
+      "min": 0,
+      "avg": 37.924805964052,
+      "maxTimestamp": 1796230800,
+      "maxDateTimeISO": "2026-12-02T11:00:00-06:00",
+      "minTimestamp": 1796194800,
+      "minDateTimeISO": "2026-12-02T01:00:00-06:00",
+      "coded": [
+       {
+        "code": "SC",
+        "timestamp": 1796191200,
+        "dateTimeISO": "2026-12-02T00:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796194800,
+        "dateTimeISO": "2026-12-02T01:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796212800,
+        "dateTimeISO": "2026-12-02T06:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796216400,
+        "dateTimeISO": "2026-12-02T07:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796220000,
+        "dateTimeISO": "2026-12-02T08:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796223600,
+        "dateTimeISO": "2026-12-02T09:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796227200,
+        "dateTimeISO": "2026-12-02T10:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796238000,
+        "dateTimeISO": "2026-12-02T13:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796248800,
+        "dateTimeISO": "2026-12-02T16:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796252400,
+        "dateTimeISO": "2026-12-02T17:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796270400,
+        "dateTimeISO": "2026-12-02T22:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796274000,
+        "dateTimeISO": "2026-12-02T23:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Partly Cloudy",
+      "primary": "Partly Cloudy",
+      "primaryCoded": "::SC",
+      "icon": "pcloudy.png",
+      "coded": [
+       {
+        "code": "::SC",
+        "timestamp": 1796191200,
+        "dateTimeISO": "2026-12-02T00:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796194800,
+        "dateTimeISO": "2026-12-02T01:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796212800,
+        "dateTimeISO": "2026-12-02T06:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796216400,
+        "dateTimeISO": "2026-12-02T07:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796220000,
+        "dateTimeISO": "2026-12-02T08:00:00-06:00"
+       },
+       {
+        "code": "::SC",
+        "timestamp": 1796223600,
+        "dateTimeISO": "2026-12-02T09:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796227200,
+        "dateTimeISO": "2026-12-02T10:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796238000,
+        "dateTimeISO": "2026-12-02T13:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796248800,
+        "dateTimeISO": "2026-12-02T16:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796252400,
+        "dateTimeISO": "2026-12-02T17:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796270400,
+        "dateTimeISO": "2026-12-02T22:00:00-06:00"
+       },
+       {
+        "code": "::SC",
+        "timestamp": 1796274000,
+        "dateTimeISO": "2026-12-02T23:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 363,
+      "minWM2": 0,
+      "avgWM2": 80,
+      "totalWM2": 1919,
+      "maxTimestamp": 1796238000,
+      "maxDateTimeISO": "2026-12-02T13:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 363,
+       "minWM2": 0,
+       "avgWM2": 80,
+       "totalWM2": 1918,
+       "maxTimestamp": 1796238000,
+       "maxDateTimeISO": "2026-12-02T13:00:00-06:00",
+       "minTimestamp": 1796191200,
+       "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 644,
+       "minWM2": 0,
+       "avgWM2": 93,
+       "totalWM2": 2231,
+       "maxTimestamp": 1796223600,
+       "maxDateTimeISO": "2026-12-02T09:00:00-06:00",
+       "minTimestamp": 1796191200,
+       "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 246,
+       "minWM2": 0,
+       "avgWM2": 50,
+       "totalWM2": 1201,
+       "maxTimestamp": 1796238000,
+       "maxDateTimeISO": "2026-12-02T13:00:00-06:00",
+       "minTimestamp": 1796191200,
+       "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 2,
+      "min": 0,
+      "avg": 0.42,
+      "maxTimestamp": 1796230800,
+      "maxDateTimeISO": "2026-12-02T11:00:00-06:00",
+      "minTimestamp": 1796191200,
+      "minDateTimeISO": "2026-12-02T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 1003.6,
+      "minMB": 998.1,
+      "avgMB": 1000.9,
+      "maxIN": 29.64,
+      "minIN": 29.47,
+      "avgIN": 29.56,
+      "maxTimestamp": 1796223600,
+      "maxDateTimeISO": "2026-12-02T09:00:00-06:00",
+      "minTimestamp": 1796252400,
+      "minDateTimeISO": "2026-12-02T17:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1018.7,
+      "minMB": 1013.1,
+      "avgMB": 1016,
+      "maxIN": 30.08,
+      "minIN": 29.92,
+      "avgIN": 30,
+      "maxTimestamp": 1796223600,
+      "maxDateTimeISO": "2026-12-02T09:00:00-06:00",
+      "minTimestamp": 1796252400,
+      "minDateTimeISO": "2026-12-02T17:00:00-06:00"
+     }
+    },
+    {
+     "timestamp": 1796277600,
+     "dateTimeISO": "2026-12-03T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796360400,
+      "maxDateTimeISO": "2026-12-03T23:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 18.26,
+      "minC": 15.58,
+      "avgC": 16.78,
+      "maxF": 64.87,
+      "minF": 60.04,
+      "avgF": 62.21,
+      "maxTimestamp": 1796338800,
+      "maxDateTimeISO": "2026-12-03T17:00:00-06:00",
+      "minTimestamp": 1796360400,
+      "minDateTimeISO": "2026-12-03T23:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 18.26,
+      "minC": 15.58,
+      "avgC": 16.78,
+      "maxF": 64.87,
+      "minF": 60.04,
+      "avgF": 62.21,
+      "maxTimestamp": 1796338800,
+      "maxDateTimeISO": "2026-12-03T17:00:00-06:00",
+      "minTimestamp": 1796360400,
+      "minDateTimeISO": "2026-12-03T23:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 18.94,
+      "minC": 14.95,
+      "avgC": 16.76,
+      "maxF": 66.09,
+      "minF": 58.91,
+      "avgF": 62.17,
+      "maxTimestamp": 1796338800,
+      "maxDateTimeISO": "2026-12-03T17:00:00-06:00",
+      "minTimestamp": 1796353200,
+      "minDateTimeISO": "2026-12-03T21:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 16.43,
+      "minC": 14.81,
+      "avgC": 15.55,
+      "maxF": 61.57,
+      "minF": 58.65,
+      "avgF": 59.99,
+      "maxTimestamp": 1796331600,
+      "maxDateTimeISO": "2026-12-03T15:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+     },
+     "humidity": {
+      "max": 98.79,
+      "min": 86.92,
+      "avg": 92.51,
+      "maxTimestamp": 1796360400,
+      "maxDateTimeISO": "2026-12-03T23:00:00-06:00",
+      "minTimestamp": 1796338800,
+      "minDateTimeISO": "2026-12-03T17:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 6.19,
+      "minKTS": 0,
+      "avgKTS": 2.93,
+      "maxKPH": 11.47,
+      "minKPH": 0,
+      "avgKPH": 5.43,
+      "maxMPH": 7.13,
+      "minMPH": 0,
+      "avgMPH": 3.38,
+      "maxMPS": 3.19,
+      "minMPS": 0,
+      "avgMPS": 1.51,
+      "maxTimestamp": 1796277600,
+      "maxDateTimeISO": "2026-12-03T00:00:00-06:00",
+      "minTimestamp": 1796313600,
+      "minDateTimeISO": "2026-12-03T10:00:00-06:00",
+      "maxDirDEG": 157,
+      "maxDir": "SSE",
+      "minDirDEG": 181,
+      "minDir": "S"
+     },
+     "windGust": {
+      "maxKTS": 10.21,
+      "minKTS": 1.53,
+      "avgKTS": 5.11,
+      "maxKPH": 18.9,
+      "minKPH": 2.83,
+      "avgKPH": 9.47,
+      "maxMPH": 11.74,
+      "minMPH": 1.76,
+      "avgMPH": 5.88,
+      "maxMPS": 5.25,
+      "minMPS": 0.79,
+      "avgMPS": 2.63,
+      "maxTimestamp": 1796281200,
+      "maxDateTimeISO": "2026-12-03T01:00:00-06:00",
+      "minTimestamp": 1796313600,
+      "minDateTimeISO": "2026-12-03T10:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 0.99,
+      "minMM": 0,
+      "avgMM": 0.11,
+      "totalMM": 2.74,
+      "maxIN": 0.04,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0.11,
+      "maxTimestamp": 1796331600,
+      "maxDateTimeISO": "2026-12-03T15:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796277600,
+      "maxDateTimeISO": "2026-12-03T00:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796277600,
+      "maxDateTimeISO": "2026-12-03T00:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1015,
+      "minMB": 1010,
+      "avgMB": 1012.3,
+      "maxIN": 29.97,
+      "minIN": 29.83,
+      "avgIN": 29.89,
+      "maxTimestamp": 1796288400,
+      "maxDateTimeISO": "2026-12-03T03:00:00-06:00",
+      "minTimestamp": 1796328000,
+      "minDateTimeISO": "2026-12-03T14:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 0.048,
+      "avgKM": 10.755,
+      "maxMI": 9.942,
+      "minMI": 0.03,
+      "avgMI": 6.683,
+      "maxTimestamp": 1796284800,
+      "maxDateTimeISO": "2026-12-03T02:00:00-06:00",
+      "minTimestamp": 1796356800,
+      "minDateTimeISO": "2026-12-03T22:00:00-06:00"
+     },
+     "sky": {
+      "max": 100,
+      "min": 0,
+      "avg": 73.266111111111,
+      "maxTimestamp": 1796284800,
+      "maxDateTimeISO": "2026-12-03T02:00:00-06:00",
+      "minTimestamp": 1796338800,
+      "minDateTimeISO": "2026-12-03T17:00:00-06:00",
+      "coded": [
+       {
+        "code": "SC",
+        "timestamp": 1796277600,
+        "dateTimeISO": "2026-12-03T00:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796281200,
+        "dateTimeISO": "2026-12-03T01:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796335200,
+        "dateTimeISO": "2026-12-03T16:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796338800,
+        "dateTimeISO": "2026-12-03T17:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796353200,
+        "dateTimeISO": "2026-12-03T21:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796356800,
+        "dateTimeISO": "2026-12-03T22:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Mostly Cloudy with Showers",
+      "primary": "Showers",
+      "primaryCoded": ":VL:RW",
+      "icon": "mcloudyr.png",
+      "coded": [
+       {
+        "code": "::SC",
+        "timestamp": 1796277600,
+        "dateTimeISO": "2026-12-03T00:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796281200,
+        "dateTimeISO": "2026-12-03T01:00:00-06:00"
+       },
+       {
+        "code": "IS:VL:RW",
+        "timestamp": 1796288400,
+        "dateTimeISO": "2026-12-03T03:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796292000,
+        "dateTimeISO": "2026-12-03T04:00:00-06:00"
+       },
+       {
+        "code": ":L:R",
+        "timestamp": 1796306400,
+        "dateTimeISO": "2026-12-03T08:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796310000,
+        "dateTimeISO": "2026-12-03T09:00:00-06:00"
+       },
+       {
+        "code": ":L:R",
+        "timestamp": 1796324400,
+        "dateTimeISO": "2026-12-03T13:00:00-06:00"
+       },
+       {
+        "code": "IS:VL:RW",
+        "timestamp": 1796328000,
+        "dateTimeISO": "2026-12-03T14:00:00-06:00"
+       },
+       {
+        "code": ":L:R",
+        "timestamp": 1796331600,
+        "dateTimeISO": "2026-12-03T15:00:00-06:00"
+       },
+       {
+        "code": ":VL:RW",
+        "timestamp": 1796335200,
+        "dateTimeISO": "2026-12-03T16:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796338800,
+        "dateTimeISO": "2026-12-03T17:00:00-06:00"
+       },
+       {
+        "code": "::BR",
+        "timestamp": 1796353200,
+        "dateTimeISO": "2026-12-03T21:00:00-06:00"
+       },
+       {
+        "code": "::F",
+        "timestamp": 1796356800,
+        "dateTimeISO": "2026-12-03T22:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 187,
+      "minWM2": 0,
+      "avgWM2": 44,
+      "totalWM2": 1056,
+      "maxTimestamp": 1796335200,
+      "maxDateTimeISO": "2026-12-03T16:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 187,
+       "minWM2": 0,
+       "avgWM2": 44,
+       "totalWM2": 1056,
+       "maxTimestamp": 1796335200,
+       "maxDateTimeISO": "2026-12-03T16:00:00-06:00",
+       "minTimestamp": 1796277600,
+       "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 584,
+       "minWM2": 0,
+       "avgWM2": 29,
+       "totalWM2": 694,
+       "maxTimestamp": 1796335200,
+       "maxDateTimeISO": "2026-12-03T16:00:00-06:00",
+       "minTimestamp": 1796277600,
+       "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 132,
+       "minWM2": 0,
+       "avgWM2": 36,
+       "totalWM2": 861,
+       "maxTimestamp": 1796320800,
+       "maxDateTimeISO": "2026-12-03T12:00:00-06:00",
+       "minTimestamp": 1796277600,
+       "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 1,
+      "min": 0,
+      "avg": 0.04,
+      "maxTimestamp": 1796320800,
+      "maxDateTimeISO": "2026-12-03T12:00:00-06:00",
+      "minTimestamp": 1796277600,
+      "minDateTimeISO": "2026-12-03T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 999.8,
+      "minMB": 995,
+      "avgMB": 997.2,
+      "maxIN": 29.53,
+      "minIN": 29.38,
+      "avgIN": 29.45,
+      "maxTimestamp": 1796288400,
+      "maxDateTimeISO": "2026-12-03T03:00:00-06:00",
+      "minTimestamp": 1796335200,
+      "minDateTimeISO": "2026-12-03T16:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1014.8,
+      "minMB": 1009.9,
+      "avgMB": 1012.2,
+      "maxIN": 29.97,
+      "minIN": 29.82,
+      "avgIN": 29.89,
+      "maxTimestamp": 1796288400,
+      "maxDateTimeISO": "2026-12-03T03:00:00-06:00",
+      "minTimestamp": 1796335200,
+      "minDateTimeISO": "2026-12-03T16:00:00-06:00"
+     }
+    },
+    {
+     "timestamp": 1796364000,
+     "dateTimeISO": "2026-12-04T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796446800,
+      "maxDateTimeISO": "2026-12-04T23:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 24.91,
+      "minC": 11.68,
+      "avgC": 17.73,
+      "maxF": 76.84,
+      "minF": 53.02,
+      "avgF": 63.92,
+      "maxTimestamp": 1796421600,
+      "maxDateTimeISO": "2026-12-04T16:00:00-06:00",
+      "minTimestamp": 1796389200,
+      "minDateTimeISO": "2026-12-04T07:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 24.91,
+      "minC": 11.68,
+      "avgC": 17.73,
+      "maxF": 76.84,
+      "minF": 53.02,
+      "avgF": 63.92,
+      "maxTimestamp": 1796421600,
+      "maxDateTimeISO": "2026-12-04T16:00:00-06:00",
+      "minTimestamp": 1796389200,
+      "minDateTimeISO": "2026-12-04T07:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 21.06,
+      "minC": 10.65,
+      "avgC": 15.49,
+      "maxF": 69.91,
+      "minF": 51.17,
+      "avgF": 59.88,
+      "maxTimestamp": 1796421600,
+      "maxDateTimeISO": "2026-12-04T16:00:00-06:00",
+      "minTimestamp": 1796392800,
+      "minDateTimeISO": "2026-12-04T08:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 14.86,
+      "minC": 10.47,
+      "avgC": 11.66,
+      "maxF": 58.75,
+      "minF": 50.85,
+      "avgF": 52.99,
+      "maxTimestamp": 1796364000,
+      "maxDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "minTimestamp": 1796439600,
+      "minDateTimeISO": "2026-12-04T21:00:00-06:00"
+     },
+     "humidity": {
+      "max": 99.55,
+      "min": 40.71,
+      "avg": 71.11,
+      "maxTimestamp": 1796371200,
+      "maxDateTimeISO": "2026-12-04T02:00:00-06:00",
+      "minTimestamp": 1796421600,
+      "minDateTimeISO": "2026-12-04T16:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 6.01,
+      "minKTS": 0.02,
+      "avgKTS": 2.4,
+      "maxKPH": 11.12,
+      "minKPH": 0.04,
+      "avgKPH": 4.44,
+      "maxMPH": 6.91,
+      "minMPH": 0.02,
+      "avgMPH": 2.76,
+      "maxMPS": 3.09,
+      "minMPS": 0.01,
+      "avgMPS": 1.23,
+      "maxTimestamp": 1796403600,
+      "maxDateTimeISO": "2026-12-04T11:00:00-06:00",
+      "minTimestamp": 1796425200,
+      "minDateTimeISO": "2026-12-04T17:00:00-06:00",
+      "maxDirDEG": 280,
+      "maxDir": "W",
+      "minDirDEG": 161,
+      "minDir": "SSE"
+     },
+     "windGust": {
+      "maxKTS": 9.41,
+      "minKTS": 1.46,
+      "avgKTS": 4.21,
+      "maxKPH": 17.43,
+      "minKPH": 2.7,
+      "avgKPH": 7.8,
+      "maxMPH": 10.83,
+      "minMPH": 1.68,
+      "avgMPH": 4.84,
+      "maxMPS": 4.84,
+      "minMPS": 0.75,
+      "avgMPS": 2.17,
+      "maxTimestamp": 1796407200,
+      "maxDateTimeISO": "2026-12-04T12:00:00-06:00",
+      "minTimestamp": 1796378400,
+      "minDateTimeISO": "2026-12-04T04:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 0,
+      "minMM": 0,
+      "avgMM": 0,
+      "totalMM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796364000,
+      "maxDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796364000,
+      "maxDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796364000,
+      "maxDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1017,
+      "minMB": 1013,
+      "avgMB": 1014.9,
+      "maxIN": 30.03,
+      "minIN": 29.91,
+      "avgIN": 29.97,
+      "maxTimestamp": 1796403600,
+      "maxDateTimeISO": "2026-12-04T11:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 0.384,
+      "avgKM": 12.423,
+      "maxMI": 9.942,
+      "minMI": 0.239,
+      "avgMI": 7.72,
+      "maxTimestamp": 1796396400,
+      "maxDateTimeISO": "2026-12-04T09:00:00-06:00",
+      "minTimestamp": 1796367600,
+      "minDateTimeISO": "2026-12-04T01:00:00-06:00"
+     },
+     "sky": {
+      "max": 81,
+      "min": 0,
+      "avg": 12.1640625,
+      "maxTimestamp": 1796364000,
+      "maxDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "minTimestamp": 1796378400,
+      "minDateTimeISO": "2026-12-04T04:00:00-06:00",
+      "coded": [
+       {
+        "code": "BK",
+        "timestamp": 1796364000,
+        "dateTimeISO": "2026-12-04T00:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796367600,
+        "dateTimeISO": "2026-12-04T01:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796371200,
+        "dateTimeISO": "2026-12-04T02:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796374800,
+        "dateTimeISO": "2026-12-04T03:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796378400,
+        "dateTimeISO": "2026-12-04T04:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796389200,
+        "dateTimeISO": "2026-12-04T07:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796396400,
+        "dateTimeISO": "2026-12-04T09:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796407200,
+        "dateTimeISO": "2026-12-04T12:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796414400,
+        "dateTimeISO": "2026-12-04T14:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Partly Cloudy with Fog",
+      "primary": "Fog",
+      "primaryCoded": "::F",
+      "icon": "fog.png",
+      "coded": [
+       {
+        "code": "::F",
+        "timestamp": 1796364000,
+        "dateTimeISO": "2026-12-04T00:00:00-06:00"
+       },
+       {
+        "code": "::BR",
+        "timestamp": 1796367600,
+        "dateTimeISO": "2026-12-04T01:00:00-06:00"
+       },
+       {
+        "code": "::F",
+        "timestamp": 1796371200,
+        "dateTimeISO": "2026-12-04T02:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796378400,
+        "dateTimeISO": "2026-12-04T04:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796389200,
+        "dateTimeISO": "2026-12-04T07:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796396400,
+        "dateTimeISO": "2026-12-04T09:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796407200,
+        "dateTimeISO": "2026-12-04T12:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796414400,
+        "dateTimeISO": "2026-12-04T14:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 582,
+      "minWM2": 0,
+      "avgWM2": 146,
+      "totalWM2": 3510,
+      "maxTimestamp": 1796407200,
+      "maxDateTimeISO": "2026-12-04T12:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 582,
+       "minWM2": 0,
+       "avgWM2": 146,
+       "totalWM2": 3510,
+       "maxTimestamp": 1796407200,
+       "maxDateTimeISO": "2026-12-04T12:00:00-06:00",
+       "minTimestamp": 1796364000,
+       "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 897,
+       "minWM2": 0,
+       "avgWM2": 284,
+       "totalWM2": 6804,
+       "maxTimestamp": 1796407200,
+       "maxDateTimeISO": "2026-12-04T12:00:00-06:00",
+       "minTimestamp": 1796364000,
+       "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 69,
+       "minWM2": 0,
+       "avgWM2": 22,
+       "totalWM2": 520,
+       "maxTimestamp": 1796407200,
+       "maxDateTimeISO": "2026-12-04T12:00:00-06:00",
+       "minTimestamp": 1796364000,
+       "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 3,
+      "min": 0,
+      "avg": 0.5,
+      "maxTimestamp": 1796407200,
+      "maxDateTimeISO": "2026-12-04T12:00:00-06:00",
+      "minTimestamp": 1796364000,
+      "minDateTimeISO": "2026-12-04T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 1001.8,
+      "minMB": 997.7,
+      "avgMB": 999.8,
+      "maxIN": 29.58,
+      "minIN": 29.46,
+      "avgIN": 29.52,
+      "maxTimestamp": 1796403600,
+      "maxDateTimeISO": "2026-12-04T11:00:00-06:00",
+      "minTimestamp": 1796378400,
+      "minDateTimeISO": "2026-12-04T04:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1016.9,
+      "minMB": 1012.7,
+      "avgMB": 1014.8,
+      "maxIN": 30.03,
+      "minIN": 29.9,
+      "avgIN": 29.97,
+      "maxTimestamp": 1796403600,
+      "maxDateTimeISO": "2026-12-04T11:00:00-06:00",
+      "minTimestamp": 1796378400,
+      "minDateTimeISO": "2026-12-04T04:00:00-06:00"
+     }
+    },
+    {
+     "timestamp": 1796450400,
+     "dateTimeISO": "2026-12-05T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796533200,
+      "maxDateTimeISO": "2026-12-05T23:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 28.28,
+      "minC": 16.86,
+      "avgC": 21.91,
+      "maxF": 82.9,
+      "minF": 62.35,
+      "avgF": 71.43,
+      "maxTimestamp": 1796504400,
+      "maxDateTimeISO": "2026-12-05T15:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 30.91,
+      "minC": 16.86,
+      "avgC": 22.19,
+      "maxF": 87.63,
+      "minF": 62.35,
+      "avgF": 71.94,
+      "maxTimestamp": 1796504400,
+      "maxDateTimeISO": "2026-12-05T15:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 25.23,
+      "minC": 14.52,
+      "avgC": 20.37,
+      "maxF": 77.41,
+      "minF": 58.14,
+      "avgF": 68.67,
+      "maxTimestamp": 1796497200,
+      "maxDateTimeISO": "2026-12-05T13:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 21.84,
+      "minC": 10.52,
+      "avgC": 18.1,
+      "maxF": 71.31,
+      "minF": 50.94,
+      "avgF": 64.58,
+      "maxTimestamp": 1796497200,
+      "maxDateTimeISO": "2026-12-05T13:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "humidity": {
+      "max": 92.14,
+      "min": 66.23,
+      "avg": 79.43,
+      "maxTimestamp": 1796482800,
+      "maxDateTimeISO": "2026-12-05T09:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 7.21,
+      "minKTS": 0.95,
+      "avgKTS": 4.11,
+      "maxKPH": 13.36,
+      "minKPH": 1.76,
+      "avgKPH": 7.61,
+      "maxMPH": 8.3,
+      "minMPH": 1.1,
+      "avgMPH": 4.73,
+      "maxMPS": 3.71,
+      "minMPS": 0.49,
+      "avgMPS": 2.12,
+      "maxTimestamp": 1796529600,
+      "maxDateTimeISO": "2026-12-05T22:00:00-06:00",
+      "minTimestamp": 1796475600,
+      "minDateTimeISO": "2026-12-05T07:00:00-06:00",
+      "maxDirDEG": 180,
+      "maxDir": "S",
+      "minDirDEG": 143,
+      "minDir": "SE"
+     },
+     "windGust": {
+      "maxKTS": 11.6,
+      "minKTS": 1.79,
+      "avgKTS": 6.8,
+      "maxKPH": 21.49,
+      "minKPH": 3.31,
+      "avgKPH": 12.59,
+      "maxMPH": 13.35,
+      "minMPH": 2.06,
+      "avgMPH": 7.82,
+      "maxMPS": 5.97,
+      "minMPS": 0.92,
+      "avgMPS": 3.5,
+      "maxTimestamp": 1796533200,
+      "maxDateTimeISO": "2026-12-05T23:00:00-06:00",
+      "minTimestamp": 1796468400,
+      "minDateTimeISO": "2026-12-05T05:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 0.4,
+      "minMM": 0,
+      "avgMM": 0.04,
+      "totalMM": 0.93,
+      "maxIN": 0.02,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0.04,
+      "maxTimestamp": 1796515200,
+      "maxDateTimeISO": "2026-12-05T18:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796450400,
+      "maxDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796450400,
+      "maxDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1016,
+      "minMB": 1007,
+      "avgMB": 1012,
+      "maxIN": 30,
+      "minIN": 29.74,
+      "avgIN": 29.89,
+      "maxTimestamp": 1796450400,
+      "maxDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "minTimestamp": 1796515200,
+      "minDateTimeISO": "2026-12-05T18:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 9.419,
+      "avgKM": 15.271,
+      "maxMI": 9.942,
+      "minMI": 5.853,
+      "avgMI": 9.489,
+      "maxTimestamp": 1796450400,
+      "maxDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "minTimestamp": 1796479200,
+      "minDateTimeISO": "2026-12-05T08:00:00-06:00"
+     },
+     "sky": {
+      "max": 100,
+      "min": 0,
+      "avg": 64.728888888889,
+      "maxTimestamp": 1796461200,
+      "maxDateTimeISO": "2026-12-05T03:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "coded": [
+       {
+        "code": "CL",
+        "timestamp": 1796450400,
+        "dateTimeISO": "2026-12-05T00:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796457600,
+        "dateTimeISO": "2026-12-05T02:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796461200,
+        "dateTimeISO": "2026-12-05T03:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796464800,
+        "dateTimeISO": "2026-12-05T04:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796472000,
+        "dateTimeISO": "2026-12-05T06:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796493600,
+        "dateTimeISO": "2026-12-05T12:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796497200,
+        "dateTimeISO": "2026-12-05T13:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796511600,
+        "dateTimeISO": "2026-12-05T17:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796518800,
+        "dateTimeISO": "2026-12-05T19:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796522400,
+        "dateTimeISO": "2026-12-05T20:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796526000,
+        "dateTimeISO": "2026-12-05T21:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Partly Cloudy with Showers",
+      "primary": "Showers",
+      "primaryCoded": ":VL:RW",
+      "icon": "pcloudyr.png",
+      "coded": [
+       {
+        "code": "::CL",
+        "timestamp": 1796450400,
+        "dateTimeISO": "2026-12-05T00:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796457600,
+        "dateTimeISO": "2026-12-05T02:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796461200,
+        "dateTimeISO": "2026-12-05T03:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796464800,
+        "dateTimeISO": "2026-12-05T04:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796472000,
+        "dateTimeISO": "2026-12-05T06:00:00-06:00"
+       },
+       {
+        "code": "::BR",
+        "timestamp": 1796482800,
+        "dateTimeISO": "2026-12-05T09:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796490000,
+        "dateTimeISO": "2026-12-05T11:00:00-06:00"
+       },
+       {
+        "code": "IS:VL:RW",
+        "timestamp": 1796493600,
+        "dateTimeISO": "2026-12-05T12:00:00-06:00"
+       },
+       {
+        "code": ":VL:RW",
+        "timestamp": 1796497200,
+        "dateTimeISO": "2026-12-05T13:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796500800,
+        "dateTimeISO": "2026-12-05T14:00:00-06:00"
+       },
+       {
+        "code": ":VL:RW",
+        "timestamp": 1796511600,
+        "dateTimeISO": "2026-12-05T17:00:00-06:00"
+       },
+       {
+        "code": "IS:VL:RW",
+        "timestamp": 1796515200,
+        "dateTimeISO": "2026-12-05T18:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796518800,
+        "dateTimeISO": "2026-12-05T19:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796522400,
+        "dateTimeISO": "2026-12-05T20:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796526000,
+        "dateTimeISO": "2026-12-05T21:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 474,
+      "minWM2": 0,
+      "avgWM2": 76,
+      "totalWM2": 1833,
+      "maxTimestamp": 1796493600,
+      "maxDateTimeISO": "2026-12-05T12:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 474,
+       "minWM2": 0,
+       "avgWM2": 76,
+       "totalWM2": 1833,
+       "maxTimestamp": 1796493600,
+       "maxDateTimeISO": "2026-12-05T12:00:00-06:00",
+       "minTimestamp": 1796450400,
+       "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 483,
+       "minWM2": 0,
+       "avgWM2": 52,
+       "totalWM2": 1255,
+       "maxTimestamp": 1796493600,
+       "maxDateTimeISO": "2026-12-05T12:00:00-06:00",
+       "minTimestamp": 1796450400,
+       "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 244,
+       "minWM2": 0,
+       "avgWM2": 51,
+       "totalWM2": 1220,
+       "maxTimestamp": 1796497200,
+       "maxDateTimeISO": "2026-12-05T13:00:00-06:00",
+       "minTimestamp": 1796450400,
+       "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 3,
+      "min": 0,
+      "avg": 0.42,
+      "maxTimestamp": 1796497200,
+      "maxDateTimeISO": "2026-12-05T13:00:00-06:00",
+      "minTimestamp": 1796450400,
+      "minDateTimeISO": "2026-12-05T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 1000.9,
+      "minMB": 992.3,
+      "avgMB": 997.2,
+      "maxIN": 29.56,
+      "minIN": 29.3,
+      "avgIN": 29.45,
+      "maxTimestamp": 1796482800,
+      "maxDateTimeISO": "2026-12-05T09:00:00-06:00",
+      "minTimestamp": 1796529600,
+      "minDateTimeISO": "2026-12-05T22:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1016,
+      "minMB": 1007.2,
+      "avgMB": 1012.1,
+      "maxIN": 30,
+      "minIN": 29.74,
+      "avgIN": 29.89,
+      "maxTimestamp": 1796482800,
+      "maxDateTimeISO": "2026-12-05T09:00:00-06:00",
+      "minTimestamp": 1796529600,
+      "minDateTimeISO": "2026-12-05T22:00:00-06:00"
+     }
+    },
+    {
+     "timestamp": 1796536800,
+     "dateTimeISO": "2026-12-06T00:00:00-06:00",
+     "range": {
+      "maxTimestamp": 1796619600,
+      "maxDateTimeISO": "2026-12-06T23:00:00-06:00",
+      "minTimestamp": 1796536800,
+      "minDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "count": 24
+     },
+     "temp": {
+      "maxC": 23.3,
+      "minC": 10.52,
+      "avgC": 16.72,
+      "maxF": 73.94,
+      "minF": 50.94,
+      "avgF": 62.09,
+      "maxTimestamp": 1796536800,
+      "maxDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "minTimestamp": 1796619600,
+      "minDateTimeISO": "2026-12-06T23:00:00-06:00"
+     },
+     "feelslike": {
+      "maxC": 23.3,
+      "minC": 10.52,
+      "avgC": 16.72,
+      "maxF": 73.94,
+      "minF": 50.94,
+      "avgF": 62.09,
+      "maxTimestamp": 1796536800,
+      "maxDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "minTimestamp": 1796619600,
+      "minDateTimeISO": "2026-12-06T23:00:00-06:00"
+     },
+     "wetBulbGlobeTemp": {
+      "maxC": 22.19,
+      "minC": 10.27,
+      "avgC": 14.57,
+      "maxF": 71.94,
+      "minF": 50.49,
+      "avgF": 58.22,
+      "maxTimestamp": 1796540400,
+      "maxDateTimeISO": "2026-12-06T01:00:00-06:00",
+      "minTimestamp": 1796616000,
+      "minDateTimeISO": "2026-12-06T22:00:00-06:00"
+     },
+     "dewpoint": {
+      "maxC": 20.91,
+      "minC": 3.03,
+      "avgC": 9.28,
+      "maxF": 69.64,
+      "minF": 37.45,
+      "avgF": 48.7,
+      "maxTimestamp": 1796540400,
+      "maxDateTimeISO": "2026-12-06T01:00:00-06:00",
+      "minTimestamp": 1796565600,
+      "minDateTimeISO": "2026-12-06T08:00:00-06:00"
+     },
+     "humidity": {
+      "max": 90.19,
+      "min": 43.13,
+      "avg": 62.64,
+      "maxTimestamp": 1796547600,
+      "maxDateTimeISO": "2026-12-06T03:00:00-06:00",
+      "minTimestamp": 1796565600,
+      "minDateTimeISO": "2026-12-06T08:00:00-06:00"
+     },
+     "windSpeed": {
+      "maxKTS": 10.21,
+      "minKTS": 2.98,
+      "avgKTS": 7.88,
+      "maxKPH": 18.9,
+      "minKPH": 5.52,
+      "avgKPH": 14.6,
+      "maxMPH": 11.74,
+      "minMPH": 3.43,
+      "avgMPH": 9.07,
+      "maxMPS": 5.25,
+      "minMPS": 1.53,
+      "avgMPS": 4.06,
+      "maxTimestamp": 1796587200,
+      "maxDateTimeISO": "2026-12-06T14:00:00-06:00",
+      "minTimestamp": 1796551200,
+      "minDateTimeISO": "2026-12-06T04:00:00-06:00",
+      "maxDirDEG": 299,
+      "maxDir": "WNW",
+      "minDirDEG": 214,
+      "minDir": "SW"
+     },
+     "windGust": {
+      "maxKTS": 16.78,
+      "minKTS": 7.65,
+      "avgKTS": 13.16,
+      "maxKPH": 31.08,
+      "minKPH": 14.16,
+      "avgKPH": 24.38,
+      "maxMPH": 19.31,
+      "minMPH": 8.8,
+      "avgMPH": 15.15,
+      "maxMPS": 8.63,
+      "minMPS": 3.93,
+      "avgMPS": 6.77,
+      "maxTimestamp": 1796608800,
+      "maxDateTimeISO": "2026-12-06T20:00:00-06:00",
+      "minTimestamp": 1796551200,
+      "minDateTimeISO": "2026-12-06T04:00:00-06:00"
+     },
+     "precip": {
+      "maxMM": 5.11,
+      "minMM": 0,
+      "avgMM": 0.41,
+      "totalMM": 9.75,
+      "maxIN": 0.2,
+      "minIN": 0,
+      "avgIN": 0.02,
+      "totalIN": 0.38,
+      "maxTimestamp": 1796547600,
+      "maxDateTimeISO": "2026-12-06T03:00:00-06:00",
+      "minTimestamp": 1796536800,
+      "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+     },
+     "snow": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "totalCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "totalIN": 0,
+      "maxTimestamp": 1796536800,
+      "maxDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "minTimestamp": 1796536800,
+      "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+     },
+     "snowDepth": {
+      "maxCM": 0,
+      "minCM": 0,
+      "avgCM": 0,
+      "maxIN": 0,
+      "minIN": 0,
+      "avgIN": 0,
+      "maxTimestamp": 1796536800,
+      "maxDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "minTimestamp": 1796536800,
+      "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+     },
+     "pressure": {
+      "maxMB": 1024,
+      "minMB": 1006.1,
+      "avgMB": 1013.1,
+      "maxIN": 30.24,
+      "minIN": 29.71,
+      "avgIN": 29.92,
+      "maxTimestamp": 1796619600,
+      "maxDateTimeISO": "2026-12-06T23:00:00-06:00",
+      "minTimestamp": 1796547600,
+      "minDateTimeISO": "2026-12-06T03:00:00-06:00"
+     },
+     "visibility": {
+      "maxKM": 16,
+      "minKM": 9.693,
+      "avgKM": 15.085,
+      "maxMI": 9.942,
+      "minMI": 6.023,
+      "avgMI": 9.374,
+      "maxTimestamp": 1796536800,
+      "maxDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "minTimestamp": 1796544000,
+      "minDateTimeISO": "2026-12-06T02:00:00-06:00"
+     },
+     "sky": {
+      "max": 100,
+      "min": 0,
+      "avg": 50.092353521554,
+      "maxTimestamp": 1796544000,
+      "maxDateTimeISO": "2026-12-06T02:00:00-06:00",
+      "minTimestamp": 1796554800,
+      "minDateTimeISO": "2026-12-06T05:00:00-06:00",
+      "coded": [
+       {
+        "code": "FW",
+        "timestamp": 1796536800,
+        "dateTimeISO": "2026-12-06T00:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796544000,
+        "dateTimeISO": "2026-12-06T02:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796547600,
+        "dateTimeISO": "2026-12-06T03:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796551200,
+        "dateTimeISO": "2026-12-06T04:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796554800,
+        "dateTimeISO": "2026-12-06T05:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796558400,
+        "dateTimeISO": "2026-12-06T06:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796562000,
+        "dateTimeISO": "2026-12-06T07:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796565600,
+        "dateTimeISO": "2026-12-06T08:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796572800,
+        "dateTimeISO": "2026-12-06T10:00:00-06:00"
+       },
+       {
+        "code": "CL",
+        "timestamp": 1796580000,
+        "dateTimeISO": "2026-12-06T12:00:00-06:00"
+       },
+       {
+        "code": "FW",
+        "timestamp": 1796583600,
+        "dateTimeISO": "2026-12-06T13:00:00-06:00"
+       },
+       {
+        "code": "SC",
+        "timestamp": 1796594400,
+        "dateTimeISO": "2026-12-06T16:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796598000,
+        "dateTimeISO": "2026-12-06T17:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796601600,
+        "dateTimeISO": "2026-12-06T18:00:00-06:00"
+       },
+       {
+        "code": "BK",
+        "timestamp": 1796605200,
+        "dateTimeISO": "2026-12-06T19:00:00-06:00"
+       },
+       {
+        "code": "OV",
+        "timestamp": 1796608800,
+        "dateTimeISO": "2026-12-06T20:00:00-06:00"
+       }
+      ]
+     },
+     "weather": {
+      "phrase": "Partly Cloudy with Showers and Scattered Storms",
+      "primary": "Scattered Storms",
+      "primaryCoded": "::T",
+      "icon": "tstorm.png",
+      "coded": [
+       {
+        "code": "::FW",
+        "timestamp": 1796536800,
+        "dateTimeISO": "2026-12-06T00:00:00-06:00"
+       },
+       {
+        "code": ":VL:RW",
+        "timestamp": 1796540400,
+        "dateTimeISO": "2026-12-06T01:00:00-06:00"
+       },
+       {
+        "code": "::T",
+        "timestamp": 1796544000,
+        "dateTimeISO": "2026-12-06T02:00:00-06:00"
+       },
+       {
+        "code": "::SC",
+        "timestamp": 1796551200,
+        "dateTimeISO": "2026-12-06T04:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796554800,
+        "dateTimeISO": "2026-12-06T05:00:00-06:00"
+       },
+       {
+        "code": "::SC",
+        "timestamp": 1796558400,
+        "dateTimeISO": "2026-12-06T06:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796562000,
+        "dateTimeISO": "2026-12-06T07:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796565600,
+        "dateTimeISO": "2026-12-06T08:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796572800,
+        "dateTimeISO": "2026-12-06T10:00:00-06:00"
+       },
+       {
+        "code": "::CL",
+        "timestamp": 1796580000,
+        "dateTimeISO": "2026-12-06T12:00:00-06:00"
+       },
+       {
+        "code": "::FW",
+        "timestamp": 1796583600,
+        "dateTimeISO": "2026-12-06T13:00:00-06:00"
+       },
+       {
+        "code": "::SC",
+        "timestamp": 1796594400,
+        "dateTimeISO": "2026-12-06T16:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796598000,
+        "dateTimeISO": "2026-12-06T17:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796601600,
+        "dateTimeISO": "2026-12-06T18:00:00-06:00"
+       },
+       {
+        "code": "::BK",
+        "timestamp": 1796605200,
+        "dateTimeISO": "2026-12-06T19:00:00-06:00"
+       },
+       {
+        "code": "::OV",
+        "timestamp": 1796608800,
+        "dateTimeISO": "2026-12-06T20:00:00-06:00"
+       }
+      ]
+     },
+     "solrad": {
+      "maxWM2": 580,
+      "minWM2": 0,
+      "avgWM2": 144,
+      "totalWM2": 3464,
+      "maxTimestamp": 1796580000,
+      "maxDateTimeISO": "2026-12-06T12:00:00-06:00",
+      "minTimestamp": 1796536800,
+      "minDateTimeISO": "2026-12-06T00:00:00-06:00",
+      "ghi": {
+       "maxWM2": 580,
+       "minWM2": 0,
+       "avgWM2": 144,
+       "totalWM2": 3464,
+       "maxTimestamp": 1796580000,
+       "maxDateTimeISO": "2026-12-06T12:00:00-06:00",
+       "minTimestamp": 1796536800,
+       "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+      },
+      "dni": {
+       "maxWM2": 903,
+       "minWM2": 0,
+       "avgWM2": 280,
+       "totalWM2": 6712,
+       "maxTimestamp": 1796580000,
+       "maxDateTimeISO": "2026-12-06T12:00:00-06:00",
+       "minTimestamp": 1796536800,
+       "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+      },
+      "dhi": {
+       "maxWM2": 68,
+       "minWM2": 0,
+       "avgWM2": 22,
+       "totalWM2": 519,
+       "maxTimestamp": 1796580000,
+       "maxDateTimeISO": "2026-12-06T12:00:00-06:00",
+       "minTimestamp": 1796536800,
+       "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+      }
+     },
+     "uvi": {
+      "max": 3,
+      "min": 0,
+      "avg": 0.5,
+      "maxTimestamp": 1796580000,
+      "maxDateTimeISO": "2026-12-06T12:00:00-06:00",
+      "minTimestamp": 1796536800,
+      "minDateTimeISO": "2026-12-06T00:00:00-06:00"
+     },
+     "spressure": {
+      "maxMB": 1008.4,
+      "minMB": 991.2,
+      "avgMB": 998,
+      "maxIN": 29.78,
+      "minIN": 29.27,
+      "avgIN": 29.47,
+      "maxTimestamp": 1796619600,
+      "maxDateTimeISO": "2026-12-06T23:00:00-06:00",
+      "minTimestamp": 1796547600,
+      "minDateTimeISO": "2026-12-06T03:00:00-06:00"
+     },
+     "altimeter": {
+      "maxMB": 1023.5,
+      "minMB": 1006.1,
+      "avgMB": 1012.9,
+      "maxIN": 30.22,
+      "minIN": 29.71,
+      "avgIN": 29.91,
+      "maxTimestamp": 1796619600,
+      "maxDateTimeISO": "2026-12-06T23:00:00-06:00",
+      "minTimestamp": 1796547600,
+      "minDateTimeISO": "2026-12-06T03:00:00-06:00"
+     }
+    }
+   ],
+   "profile": {
+    "tz": "America/Chicago",
+    "tzname": "CST",
+    "tzoffset": -21600,
+    "isDST": false,
+    "elevM": 128,
+    "elevFT": 420
+   }
+  }
+ ]
+}

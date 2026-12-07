@@ -1,4 +1,6 @@
 import { expect } from "chai";
+import fs from "fs";
+import path from "path";
 import MockDate from "mockdate";
 import XweatherProvider, { parseXweatherKey, xweatherIconToOWM } from "./Xweather";
 import { GeoCoordinates, WeatherData, WateringData } from "../../types";
@@ -27,7 +29,8 @@ function summaryDay(daysAgo: number, overrides: any = {}) {
 		humidity: { avg: 50, min: 30, max: 90 },
 		precip: { totalIN: 0.1 * daysAgo },
 		windSpeed: { avgMPH: 10 },
-		solrad: { avgWM2: 250 },
+		solrad: { avgWM2: 250, totalWM2: 6000 },
+		range: { count: 24 },
 		...overrides,
 	};
 }
@@ -67,6 +70,8 @@ describe("Xweather provider", () => {
 
 		const data = await new TestXweather().readWatering();
 		expect(url).to.match(/^https:\/\/data\.api\.xweather\.com\/conditions\/summary\/42,-75\?/);
+		const tzName = getTZ(coordinates);
+		expect(url).to.contain(`to=${localDateKey(subDays(localTime(coordinates), 1), tzName)}&plimit=7`);
 		expect(url).to.contain("client_id=clientid123").and.to.contain("client_secret=secretABC_456");
 		expect(data).to.have.length(7);
 		const tz = getTZ(coordinates);
@@ -74,7 +79,7 @@ describe("Xweather provider", () => {
 		expect(data[0].temp).to.equal(71);
 		expect(data[0].weatherProvider).to.equal("XW");
 		expect(data[0].precip).to.be.closeTo(0.1, 1e-9);
-		expect(data[0].solarRadiation).to.be.closeTo(6, 1e-9); // 250 W/m2 * 24 h = 6 kWh/m2
+		expect(data[0].solarRadiation).to.be.closeTo(6, 1e-9); // totalWM2 6000 Wh/m2 = 6 kWh/m2
 		expect(data[0].windSpeed).to.be.lessThan(10); // standardized from 10 m to 2 m
 	});
 
@@ -84,6 +89,48 @@ describe("Xweather provider", () => {
 		] }] })) as typeof globalThis.fetch;
 		const data = await new TestXweather().readWatering();
 		expect(data).to.have.length(2);
+	});
+
+	it("treats a day with too few hourly readings as incomplete", async () => {
+		globalThis.fetch = (async () => jsonResponse({ success: true, response: [{ periods: [
+			summaryDay(1), summaryDay(2, { range: { count: 12 } }), summaryDay(3),
+		] }] })) as typeof globalThis.fetch;
+		expect(await new TestXweather().readWatering()).to.have.length(1);
+	});
+
+	it("parses a real Xweather daily summary (Dallas, 30 Nov - 6 Dec 2026)", async () => {
+		MockDate.set("2026-12-07T22:00:00Z");
+		const dallas: GeoCoordinates = [32.78, -96.8];
+		const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures", "xweather-summary-dallas.json"), "utf8"));
+		globalThis.fetch = (async () => jsonResponse(fixture)) as typeof globalThis.fetch;
+		class Dallas extends XweatherProvider { read() { return this.getWateringDataInternal(dallas, KEY); } }
+		const data = await new Dallas().read();
+		expect(data).to.have.length(7);
+		expect(localDateKey(data[0].periodStartTime * 1000, "America/Chicago")).to.equal("2026-12-06");
+		expect(localDateKey(data[6].periodStartTime * 1000, "America/Chicago")).to.equal("2026-11-30");
+		expect(data[0].temp).to.equal(62.09);
+		expect(data[0].precip).to.equal(0.38);
+		expect(data[0].solarRadiation).to.be.closeTo(3.464, 1e-9);
+		expect(data[3].precip).to.equal(0.11); // 3 Dec
+	});
+
+	it("parses real Xweather current conditions and forecast (Dallas, 7 Dec 2026)", async () => {
+		const dir = path.join(__dirname, "fixtures");
+		const conditions = JSON.parse(fs.readFileSync(path.join(dir, "xweather-conditions-dallas.json"), "utf8"));
+		const forecasts = JSON.parse(fs.readFileSync(path.join(dir, "xweather-forecasts-dallas.json"), "utf8"));
+		globalThis.fetch = (async (u: string | URL) =>
+			jsonResponse(String(u).includes("/forecasts/") ? forecasts : conditions)) as typeof globalThis.fetch;
+		const weather = await new TestXweather().readWeather();
+		expect(weather.city).to.equal("Dallas");
+		expect(weather.region).to.equal("TX");
+		expect(weather.temp).to.equal(53.44);
+		expect(weather.humidity).to.equal(46);
+		expect(weather.raining).to.equal(false);
+		expect(weather.icon).to.equal("01d");
+		expect(weather.forecast).to.have.length(7);
+		expect(weather.forecast.map(day => day.icon)).to.deep.equal(["01d", "02d", "02d", "01d", "01d", "02d", "02d"]);
+		expect(weather.minTemp).to.equal(35);
+		expect(weather.maxTemp).to.equal(55);
 	});
 
 	it("reports insufficient data when yesterday is missing", async () => {

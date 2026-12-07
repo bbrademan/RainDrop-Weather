@@ -2,7 +2,7 @@ import { GeoCoordinates, PWS, WeatherData, WateringData } from "../../types";
 import { getTZ, httpJSONRequest, keyToUse, localTime } from "../weather";
 import { WeatherProvider } from "./WeatherProvider";
 import { CodedError, ErrorCode } from "../../errors";
-import { format, startOfDay, subDays } from "date-fns";
+import { startOfDay, subDays } from "date-fns";
 import { standardizeWindSpeed } from "../adjustmentMethods/EToAdjustmentMethod";
 import { localDateKey, shiftLocalDate } from "./providerUtils";
 
@@ -103,8 +103,10 @@ export default class XweatherWeatherProvider extends WeatherProvider {
 		const yesterdayKey = localDateKey(subDays(today, 1), tz);
 		const firstKey = shiftLocalDate(yesterdayKey, -(HISTORY_DAYS - 1), tz);
 
+		// "to" is inclusive and a summary for today would mix observations with forecast hours,
+		// so stop at yesterday. plimit is required: without it Xweather returns only the first day.
 		const response = await this.request(this.url("conditions/summary", coordinates,
-			`from=${firstKey}&to=${format(today, "yyyy-MM-dd")}`, credentials));
+			`from=${firstKey}&to=${yesterdayKey}&plimit=${HISTORY_DAYS}`, credentials));
 		const periods: any[] = Array.isArray(response.periods) ? response.periods : [];
 
 		// Index the daily summaries by local calendar date and keep only complete past days.
@@ -125,9 +127,13 @@ export default class XweatherWeatherProvider extends WeatherProvider {
 			const humidity = day.humidity?.avg, minHumidity = day.humidity?.min, maxHumidity = day.humidity?.max;
 			const precip = day.precip?.totalIN;
 			const wind = day.windSpeed?.avgMPH;
-			const solarAvg = day.solrad?.avgWM2;
-			if ([temp, minTemp, maxTemp, humidity, minHumidity, maxHumidity, precip].some(v => !Number.isFinite(v))) {
-				break;
+			// totalWM2 is the sum of the hourly mean irradiances, i.e. Wh/m2 for the day.
+			const solarWh = Number.isFinite(day.solrad?.totalWM2) ? day.solrad.totalWM2
+				: (Number.isFinite(day.solrad?.avgWM2) ? day.solrad.avgWM2 * 24 : undefined);
+			const hours = day.range?.count;
+			if ([temp, minTemp, maxTemp, humidity, minHumidity, maxHumidity, precip].some(v => !Number.isFinite(v)) ||
+				(Number.isFinite(hours) && hours < 23)) {
+				break; // incomplete day (23 h is a valid DST day)
 			}
 
 			data.push({
@@ -140,8 +146,7 @@ export default class XweatherWeatherProvider extends WeatherProvider {
 				maxTemp,
 				minHumidity,
 				maxHumidity,
-				// Mean W/m2 over 24 h -> daily kWh/m2.
-				solarRadiation: Number.isFinite(solarAvg) ? solarAvg * 24 / 1000 : undefined,
+				solarRadiation: solarWh !== undefined ? solarWh / 1000 : undefined, // daily kWh/m2
 				windSpeed: Number.isFinite(wind) ? standardizeWindSpeed(wind, WIND_MEASUREMENT_HEIGHT_FEET) : undefined,
 			});
 		}
