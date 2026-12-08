@@ -22,6 +22,11 @@ UI_REPO="${UI_REPO:-https://github.com/bbrademan/ViriDrop-App.git}"
 UI_BRANCH="${UI_BRANCH:-master}"
 UI_SRC=/opt/viridrop-app
 UI_ROOT=/var/www/viridrop-ui
+# Signed firmware releases (https://$FW_DOMAIN/v1/manifest.json), from a git repo. Set FW_DOMAIN="" to skip.
+FW_DOMAIN="${FW_DOMAIN-firmware.viridrop.com}"
+FW_REPO="${FW_REPO:-https://github.com/bbrademan/ViriDrop-Releases.git}"
+FW_BRANCH="${FW_BRANCH:-main}"
+FW_SRC=/opt/viridrop-releases
 # Names used before the 2026-12-08 rename to ViriDrop; cleaned up below if present.
 OLD_SVC=raindrop-weather
 OLD_APP_DIR=/opt/raindrop-weather
@@ -116,6 +121,45 @@ else
 	echo "UI_DOMAIN is empty: skipping the web app."
 fi
 
+step "6c/8 Firmware releases"
+FW_READY=0
+if [ -n "$FW_DOMAIN" ]; then
+	git config --global --get-all safe.directory | grep -qx "$FW_SRC" || git config --global --add safe.directory "$FW_SRC"
+	if [ -d "$FW_SRC/.git" ] || git clone --quiet --branch "$FW_BRANCH" "$FW_REPO" "$FW_SRC"; then
+		git -C "$FW_SRC" pull --quiet --ff-only || true
+		chown -R "$SVC_USER:$SVC_USER" "$FW_SRC"
+		chmod -R a+rX "$FW_SRC"
+		git -C "$FW_SRC" log --oneline -1
+		FW_READY=1
+		# Keep the release files current: pull the repo every 5 minutes.
+		cat > /etc/systemd/system/viridrop-releases-sync.service <<EOF
+[Unit]
+Description=Pull ViriDrop firmware releases from GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=$SVC_USER
+ExecStart=/usr/bin/git -C $FW_SRC pull --quiet --ff-only
+EOF
+		cat > /etc/systemd/system/viridrop-releases-sync.timer <<EOF
+[Unit]
+Description=Pull ViriDrop firmware releases every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
+EOF
+		systemctl daemon-reload
+		systemctl enable --now viridrop-releases-sync.timer
+	else
+		echo "WARNING: could not clone $FW_REPO (create it on GitHub first). Skipping $FW_DOMAIN for now."
+	fi
+fi
+
 step "7/8 Services"
 # Move off the old RainDrop names (one time): stop the old service before the new one takes port 3000.
 if [ -f "/etc/systemd/system/$OLD_SVC.service" ]; then
@@ -180,6 +224,25 @@ $UI_DOMAIN {
 }
 EOF
 fi
+if [ "$FW_READY" = 1 ]; then
+	cat >> /etc/caddy/Caddyfile <<EOF
+
+# Signed ViriDrop firmware releases. The controller's update page (in the owner's browser)
+# reads the catalog and binaries cross-origin; the controller verifies the signature.
+$FW_DOMAIN {
+	root * $FW_SRC
+	@hidden path /.git* /README* /LICENSE*
+	respond @hidden 404
+	header Access-Control-Allow-Origin *
+	header Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+	@catalog path /v1/manifest.json
+	header @catalog Cache-Control "no-store, no-cache, must-revalidate"
+	@releases path /v1/releases/*
+	header @releases Cache-Control "public, max-age=31536000, immutable"
+	file_server
+}
+EOF
+fi
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 systemctl daemon-reload
 systemctl enable --now "$SVC"
@@ -201,5 +264,5 @@ else
 	echo "Weather server did not answer. See: journalctl -u $SVC -n 50"
 fi
 echo
-echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN${UI_DOMAIN:+, $UI_DOMAIN}"
+echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN${UI_DOMAIN:+, $UI_DOMAIN}$( [ "$FW_READY" = 1 ] && echo ", $FW_DOMAIN")"
 echo "Logs: journalctl -u $SVC -f      Caddy: journalctl -u caddy -n 50"
