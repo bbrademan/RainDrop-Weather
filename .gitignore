@@ -16,6 +16,6 @@ dist
 artifacts/
 pnpm-lock.yaml
 
-# RainDrop: local Xweather credentials and probe results (never commit)
+# ViriDrop: local Xweather credentials and probe results (never commit)
 xweather.key
 probe-output/

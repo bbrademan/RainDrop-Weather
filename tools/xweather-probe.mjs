@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// RainDrop: one-off probe of the Xweather endpoints used by the XW weather provider.
+// ViriDrop: one-off probe of the Xweather endpoints used by the XW weather provider.
 // Saves the raw responses (with credentials removed) to probe-output/ so the provider
 // can be checked against real data. Costs 9 Xweather accesses.
 //

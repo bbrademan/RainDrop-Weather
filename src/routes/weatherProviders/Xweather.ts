@@ -20,7 +20,7 @@ export interface XweatherCredentials {
 }
 
 /**
- * Parses the controller's weather key. RainDrop stores an Xweather key as
+ * Parses the controller's weather key. ViriDrop stores an Xweather key as
  * "CLIENT_ID:CLIENT_SECRET" (a comma is accepted too).
  */
 export function parseXweatherKey(key: string): XweatherCredentials {
@@ -65,7 +65,7 @@ function firstResponse(body: any): any {
 export default class XweatherWeatherProvider extends WeatherProvider {
 
 	/**
-	 * Optional server-wide credentials ("CLIENT_ID:CLIENT_SECRET"). RainDrop normally leaves this
+	 * Optional server-wide credentials ("CLIENT_ID:CLIENT_SECRET"). ViriDrop normally leaves this
 	 * unset so that every controller uses its owner's own Xweather account.
 	 */
 	private API_KEY: string;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RainDrop weather server: one-time setup for a fresh Ubuntu 24.04 DigitalOcean Droplet.
+# ViriDrop weather server: one-time setup for a fresh Ubuntu 24.04 DigitalOcean Droplet.
 #
 # Run as root on the Droplet:
 #   curl -fsSL https://raw.githubusercontent.com/bbrademan/RainDrop-Weather/xweather/deploy/setup-droplet.sh | bash
@@ -7,7 +7,8 @@
 # Safe to run again: it updates the code, rebuilds and restarts the service.
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-weather.visual-av.com}"
+# One or more host names, comma-separated (Caddy gets an HTTPS certificate for each).
+DOMAIN="${DOMAIN:-weather.viridrop.com, weather.visual-av.com}"
 REPO="${REPO:-https://github.com/bbrademan/RainDrop-Weather.git}"
 BRANCH="${BRANCH:-xweather}"
 APP_DIR=/opt/raindrop-weather
@@ -124,5 +125,5 @@ else
 	echo "Weather server did not answer. See: journalctl -u raindrop-weather -n 50"
 fi
 echo
-echo "Done. In a minute or two, https://$DOMAIN/ should answer with a valid certificate."
+echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN"
 echo "Logs: journalctl -u raindrop-weather -f      Caddy: journalctl -u caddy -n 50"
