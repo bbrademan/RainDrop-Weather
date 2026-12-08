@@ -3,7 +3,6 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import AccuWeatherProvider from "./AccuWeather";
-import AppleWeatherProvider from "./Apple";
 import LocalWeatherProvider, {
 	buildLocalWateringData,
 	buildLocalWateringDataHistory,
@@ -32,7 +31,6 @@ import {
 	timeWeightedAverageInWindow,
 } from "./providerUtils";
 import { httpJSONRequest } from "../weather";
-import { decodeJwt, exportPKCS8, generateKeyPair } from "jose";
 
 const coordinates: GeoCoordinates = [42, -75];
 
@@ -47,10 +45,6 @@ describe("Weather provider normalization", () => {
 		globalThis.fetch = originalFetch;
 		MockDate.reset();
 		delete process.env.PIRATEWEATHER_API_KEY;
-		delete process.env.APPLE_PRIVATE_KEY;
-		delete process.env.APPLE_TEAM_ID;
-		delete process.env.APPLE_SERVICE_ID;
-		delete process.env.APPLE_KEY_ID;
 	});
 
 	it("preserves zero humidity and uses current rain for OpenMeteo", async () => {
@@ -347,84 +341,6 @@ describe("Weather provider normalization", () => {
 		expect(weather.forecast[1].icon).to.equal("09d");
 	});
 
-	it("averages Apple historical hourly wind", async () => {
-		MockDate.set("2026-08-07T12:00:00Z");
-		const firstHour = getUnixTime(subDays(startOfDay(localTime(coordinates)), 1));
-		const hours = sequence(24, i => ({
-			forecastStart: new Date((firstHour + i * 60 * 60) * 1000).toISOString(),
-			temperature: 20,
-			humidity: 0.5,
-			cloudCover: 0,
-			windSpeed: i + 1,
-		}));
-		const forecastStart = new Date(firstHour * 1000).toISOString();
-
-		globalThis.fetch = (async () => jsonResponse({
-			forecastHourly: { hours },
-			forecastDaily: { days: [{
-				forecastStart,
-				temperatureMin: 10,
-				temperatureMax: 25,
-				precipitationAmount: 0,
-			}] },
-		})) as typeof globalThis.fetch;
-
-		const data = await new TestAppleWeatherProvider().readWatering(coordinates);
-		expect(data[0].windSpeed).to.be.closeTo(12.5 * 0.621371, 0.0001);
-	});
-
-	it("passes through provider attribution metadata when present", async () => {
-		globalThis.fetch = (async () => jsonResponse({
-			currentWeather: {
-				temperature: 20,
-				humidity: 0.5,
-				windSpeed: 10,
-				precipitationIntensity: 0,
-				conditionCode: "Clear",
-				metadata: {
-					attributionURL: "https://weather.example/attribution",
-					providerName: "Weather Provider",
-					providerLogo: "https://weather.example/logo.png",
-				},
-			},
-			forecastDaily: { days: [{
-				forecastStart: "2026-08-07T00:00:00-04:00",
-				temperatureMin: 10,
-				temperatureMax: 25,
-				precipitationAmount: 0,
-				conditionCode: "Clear",
-			}] },
-		})) as typeof globalThis.fetch;
-
-		const weather = await new TestAppleWeatherProvider().readWeather(coordinates);
-		expect(weather.attribution).to.deep.equal({
-			name: "Weather Provider",
-			url: "https://weather.example/attribution",
-			logo: "https://weather.example/logo.png",
-		});
-	});
-
-	it("reports missing Apple credentials explicitly", async () => {
-		let error: any;
-		try {
-			await new MissingKeyAppleProvider().readWeather(coordinates);
-		} catch (caught) {
-			error = caught;
-		}
-		expect(error?.errCode).to.equal(35);
-	});
-
-	it("generates Apple tokens with issued-at and without jti", async () => {
-		const { privateKey } = await generateKeyPair("ES256", { extractable: true });
-		process.env.APPLE_PRIVATE_KEY = await exportPKCS8(privateKey);
-		process.env.APPLE_TEAM_ID = "team";
-		process.env.APPLE_SERVICE_ID = "service";
-		process.env.APPLE_KEY_ID = "key";
-		const payload = decodeJwt(await new TokenAppleProvider().token());
-		expect(payload.iat).to.be.a("number");
-		expect(payload).not.to.have.property("jti");
-	});
-
 	it("includes OpenWeather snow in current and forecast precipitation", async () => {
 		globalThis.fetch = (async () => jsonResponse({
 			current: {
@@ -679,20 +595,6 @@ class TestPirateWeatherProvider extends PirateWeatherProvider {
 	}
 }
 
-class TestAppleWeatherProvider extends AppleWeatherProvider {
-	protected getApiKey(): Promise<string> {
-		return Promise.resolve("test-token");
-	}
-
-	readWatering(value: GeoCoordinates): Promise<WateringData[]> {
-		return this.getWateringDataInternal(value, undefined);
-	}
-
-	readWeather(value: GeoCoordinates): Promise<WeatherData> {
-		return this.getWeatherDataInternal(value, undefined);
-	}
-}
-
 class TestDWDProvider extends DWDProvider {
 	readWatering(value: GeoCoordinates): Promise<WateringData[]> {
 		return this.getWateringDataInternal(value, undefined);
@@ -700,18 +602,6 @@ class TestDWDProvider extends DWDProvider {
 
 	readWeather(value: GeoCoordinates): Promise<WeatherData> {
 		return this.getWeatherDataInternal(value, undefined);
-	}
-}
-
-class MissingKeyAppleProvider extends AppleWeatherProvider {
-	readWeather(value: GeoCoordinates): Promise<WeatherData> {
-		return this.getWeatherDataInternal(value, undefined);
-	}
-}
-
-class TokenAppleProvider extends AppleWeatherProvider {
-	token(): Promise<string> {
-		return this.getApiKey();
 	}
 }
 

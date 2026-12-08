@@ -15,3 +15,7 @@ geocoderCache.json
 dist
 artifacts/
 pnpm-lock.yaml
+
+# ViriDrop: local Xweather credentials and probe results (never commit)
+xweather.key
+probe-output/

@@ -17,10 +17,10 @@ const locations = JSON.parse(fs.readFileSync(
 
 const PROVIDERS = {
 	default: {
-		label: "Default (expected Apple)",
+		label: "Default (expected Xweather)",
 		provider: undefined,
-		aliases: ["Apple"],
-		requiredEnv: ["APPLE_PRIVATE_KEY", "APPLE_KEY_ID", "APPLE_TEAM_ID", "APPLE_SERVICE_ID"],
+		aliases: ["XW", "Xweather"],
+		requiredEnv: ["XWEATHER_API_KEY"],
 		smokeLocations: ["new-york"],
 		fullLocations: ["new-york", "phoenix", "berlin", "singapore", "sydney"],
 	},
@@ -40,11 +40,11 @@ const PROVIDERS = {
 		smokeLocations: ["berlin"],
 		fullLocations: ["berlin", "munich"],
 	},
-	Apple: {
-		label: "Apple WeatherKit",
-		provider: "Apple",
-		aliases: ["Apple"],
-		requiredEnv: ["APPLE_PRIVATE_KEY", "APPLE_KEY_ID", "APPLE_TEAM_ID", "APPLE_SERVICE_ID"],
+	XW: {
+		label: "Xweather",
+		provider: "XW",
+		aliases: ["XW", "Xweather"],
+		requiredEnv: ["XWEATHER_API_KEY"],
 		smokeLocations: [],
 		fullLocations: ["new-york", "phoenix", "berlin", "singapore", "sydney"],
 	},
@@ -186,7 +186,7 @@ Options:
   --profile smoke|full       Select the bounded smoke or comprehensive matrix
   --base URL                 Service under test (default http://127.0.0.1:3000)
   --compare URL              Optional deployed service used for differential warnings
-  --providers IDS            Comma-separated provider IDs (default,OpenMeteo,DWD,Apple,AW,OWM,PW,WU,local)
+  --providers IDS            Comma-separated provider IDs (default,OpenMeteo,DWD,XW,AW,OWM,PW,WU,local)
   --timeout MS               Per-request timeout (default 30000)
   --concurrency N            Maximum concurrent requests, 1-10 (default 2)
   --delay MS                 Delay before each request (default 0)
@@ -257,7 +257,7 @@ function makeUrl(baseUrl, endpoint, provider, location) {
 function redactText(value) {
 	return String(value)
 		.replace(/("?(?:key|apiKey|token|authorization)"?\s*[:=]\s*")([^"]+)(")/gi, "$1[REDACTED]$3")
-		.replace(/(APPLE_PRIVATE_KEY|WEATHER_TEST_WU_KEY|API_KEY)=([^&\s]+)/gi, "$1=[REDACTED]");
+		.replace(/(XWEATHER_API_KEY|client_secret|WEATHER_TEST_WU_KEY|API_KEY)=([^&\s]+)/gi, "$1=[REDACTED]");
 }
 
 function redactUrl(value) {

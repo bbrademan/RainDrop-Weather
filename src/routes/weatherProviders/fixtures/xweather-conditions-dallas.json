@@ -1,0 +1,87 @@
+{
+ "success": true,
+ "error": null,
+ "response": [
+  {
+   "loc": {
+    "lat": 32.78,
+    "long": -96.8
+   },
+   "place": {
+    "name": "dallas",
+    "state": "tx",
+    "country": "us"
+   },
+   "periods": [
+    {
+     "timestamp": 1796682360,
+     "dateTimeISO": "2026-12-07T16:26:00-06:00",
+     "tempC": 11.91,
+     "tempF": 53.44,
+     "feelslikeC": 11.91,
+     "feelslikeF": 53.44,
+     "wetBulbGlobeTempC": 11.07,
+     "wetBulbGlobeTempF": 51.93,
+     "dewpointC": 0.79,
+     "dewpointF": 33.42,
+     "humidity": 46,
+     "pressureMB": 1025,
+     "pressureIN": 30.27,
+     "windDir": "N",
+     "windDirDEG": 359,
+     "windSpeedKTS": 7.38,
+     "windSpeedKPH": 13.66,
+     "windSpeedMPH": 8.49,
+     "windSpeedMPS": 3.79,
+     "windGustKTS": 11.49,
+     "windGustKPH": 21.29,
+     "windGustMPH": 13.23,
+     "windGustMPS": 5.91,
+     "precipMM": 0,
+     "precipIN": 0,
+     "precipRateMM": 0,
+     "precipRateIN": 0,
+     "snowCM": 0,
+     "snowIN": 0,
+     "snowRateCM": 0,
+     "snowRateIN": 0,
+     "snowDepthCM": 0,
+     "snowDepthIN": 0,
+     "pop": 0,
+     "visibilityKM": 16,
+     "visibilityMI": 9.942,
+     "sky": 0,
+     "cloudsCoded": "CL",
+     "weather": "Sunny",
+     "weatherCoded": "::CL",
+     "weatherPrimary": "Sunny",
+     "weatherPrimaryCoded": "::CL",
+     "icon": "sunny.png",
+     "solradWM2": 106,
+     "uvi": 0,
+     "isDay": true,
+     "spressureMB": 1009.4,
+     "spressureIN": 29.81,
+     "altimeterMB": 1024.5,
+     "altimeterIN": 30.25,
+     "solrad": {
+      "azimuthDEG": 235.4367,
+      "zenithDEG": 80.857,
+      "ghiWM2": 105.97,
+      "dniWM2": 390.865,
+      "dhiWM2": 43.8616,
+      "version": "v2"
+     }
+    }
+   ],
+   "profile": {
+    "tz": "America/Chicago",
+    "tzname": "CST",
+    "tzoffset": -21600,
+    "isDST": false,
+    "elevM": 128,
+    "elevFT": 420
+   }
+  }
+ ]
+}

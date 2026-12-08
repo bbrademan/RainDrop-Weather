@@ -28,7 +28,7 @@ import { CachedResult } from "../cache";
 import { resolveForecastProviderName } from "../config";
 import OWMWeatherProvider from "./weatherProviders/OWM";
 import WUndergroundWeatherProvider from "./weatherProviders/WUnderground";
-import AppleWeatherProvider from "./weatherProviders/Apple";
+import XweatherWeatherProvider from "./weatherProviders/Xweather";
 import AccuWeatherWeatherProvider from "./weatherProviders/AccuWeather";
 import DWDWeatherProvider from "./weatherProviders/DWD";
 import LocalWeatherProvider from "./weatherProviders/local";
@@ -41,7 +41,6 @@ import { TZDate } from "@date-fns/tz";
 export { httpJSONRequest } from "./http";
 
 const WEATHER_PROVIDERS: { [K in Exclude<WeatherProviderShortId, "mock">]: WeatherProvider } = {
-    Apple: new AppleWeatherProvider(),
     AW: new AccuWeatherWeatherProvider(),
     DWD: new DWDWeatherProvider(),
     local: new LocalWeatherProvider(),
@@ -49,6 +48,7 @@ const WEATHER_PROVIDERS: { [K in Exclude<WeatherProviderShortId, "mock">]: Weath
     OWM: new OWMWeatherProvider(),
     PW: new PirateWeatherWeatherProvider(),
     WU: new WUndergroundWeatherProvider(),
+    XW: new XweatherWeatherProvider(),
 };
 
 const GEOCODER_FACTORIES: { [name: string]: () => Geocoder } = {
@@ -100,7 +100,7 @@ function selectWeatherProvider(adjustmentOptions: AdjustmentOptions, pws?: PWS):
     if (pws?.id) return PWS_WEATHER_PROVIDER;
 
     const provider = adjustmentOptions.provider || process.env.WEATHER_PROVIDER;
-    return WEATHER_PROVIDERS[provider] || WEATHER_PROVIDERS.Apple;
+    return WEATHER_PROVIDERS[provider] || WEATHER_PROVIDERS.XW;
 }
 
 /**

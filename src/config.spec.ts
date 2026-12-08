@@ -58,9 +58,9 @@ describe("Forecast provider configuration", () => {
 		}
 	});
 	it("accepts supported providers with their server credentials", () => {
-		for (const provider of ["OpenMeteo", "DWD", "Apple", "OWM", "AW", "PW"]) {
+		for (const provider of ["OpenMeteo", "DWD", "XW", "OWM", "AW", "PW"]) {
 			expect(resolveForecastProviderName({ FORECAST_WEATHER_PROVIDER: provider,
-				OWM_API_KEY: "fixture", ACCUWEATHER_API_KEY: "fixture", PIRATEWEATHER_API_KEY: "fixture" })).to.equal(provider);
+				OWM_API_KEY: "fixture", ACCUWEATHER_API_KEY: "fixture", PIRATEWEATHER_API_KEY: "fixture", XWEATHER_API_KEY: "fixture" })).to.equal(provider);
 		}
 	});
 	it("rejects unknown names and providers unsupported as overrides", () => {
