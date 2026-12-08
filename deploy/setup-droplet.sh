@@ -16,6 +16,12 @@ DATA_DIR=/var/lib/viridrop-weather
 SVC_USER=viridrop
 SVC=viridrop-weather
 HOST_NAME="${HOST_NAME:-viridrop-droplet}"
+# ViriDrop web app (the controller loads https://$UI_DOMAIN/js/home.js). Set UI_DOMAIN="" to skip.
+UI_DOMAIN="${UI_DOMAIN-ui.viridrop.com}"
+UI_REPO="${UI_REPO:-https://github.com/bbrademan/ViriDrop-App.git}"
+UI_BRANCH="${UI_BRANCH:-master}"
+UI_SRC=/opt/viridrop-app
+UI_ROOT=/var/www/viridrop-ui
 # Names used before the 2026-12-08 rename to ViriDrop; cleaned up below if present.
 OLD_SVC=raindrop-weather
 OLD_APP_DIR=/opt/raindrop-weather
@@ -87,6 +93,29 @@ fi
 chown -R "$SVC_USER:$SVC_USER" "$APP_DIR" "$DATA_DIR"
 chmod 600 "$APP_DIR/.env"
 
+step "6b/8 ViriDrop web app"
+if [ -n "$UI_DOMAIN" ]; then
+	git config --global --get-all safe.directory | grep -qx "$UI_SRC" || git config --global --add safe.directory "$UI_SRC"
+	if [ -d "$UI_SRC/.git" ]; then
+		git -C "$UI_SRC" fetch --quiet --depth 1 origin "$UI_BRANCH"
+		git -C "$UI_SRC" checkout --quiet -B "$UI_BRANCH" "origin/$UI_BRANCH"
+	else
+		git clone --quiet --depth 1 --branch "$UI_BRANCH" "$UI_REPO" "$UI_SRC"
+	fi
+	git -C "$UI_SRC" log --oneline -1
+	(cd "$UI_SRC" && node scripts/build-web.mjs)
+	# Publish atomically: build beside the live copy, then swap.
+	rm -rf "$UI_ROOT.new" && mkdir -p "$(dirname "$UI_ROOT")"
+	cp -a "$UI_SRC/build/firmware" "$UI_ROOT.new"
+	rm -rf "$UI_ROOT.old"
+	[ -d "$UI_ROOT" ] && mv "$UI_ROOT" "$UI_ROOT.old"
+	mv "$UI_ROOT.new" "$UI_ROOT"
+	rm -rf "$UI_ROOT.old"
+	chmod -R a+rX "$UI_ROOT"
+else
+	echo "UI_DOMAIN is empty: skipping the web app."
+fi
+
 step "7/8 Services"
 # Move off the old RainDrop names (one time): stop the old service before the new one takes port 3000.
 if [ -f "/etc/systemd/system/$OLD_SVC.service" ]; then
@@ -135,6 +164,23 @@ $DOMAIN {
 	reverse_proxy 127.0.0.1:3000
 }
 EOF
+if [ -n "$UI_DOMAIN" ]; then
+	cat >> /etc/caddy/Caddyfile <<EOF
+
+# ViriDrop web app, loaded cross-origin by each controller's home page.
+$UI_DOMAIN {
+	encode gzip
+	root * $UI_ROOT
+	header Access-Control-Allow-Origin *
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@entry not path /assets/*
+	header @entry Cache-Control "no-cache, max-age=0, must-revalidate"
+	file_server
+}
+EOF
+fi
+caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 systemctl daemon-reload
 systemctl enable --now "$SVC"
 systemctl restart "$SVC"
@@ -155,5 +201,5 @@ else
 	echo "Weather server did not answer. See: journalctl -u $SVC -n 50"
 fi
 echo
-echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN"
+echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN${UI_DOMAIN:+, $UI_DOMAIN}"
 echo "Logs: journalctl -u $SVC -f      Caddy: journalctl -u caddy -n 50"
