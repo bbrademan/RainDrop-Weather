@@ -49,6 +49,8 @@ caddy version
 step "5/8 Service user and code"
 id -u "$SVC_USER" >/dev/null 2>&1 || useradd --system --home "$APP_DIR" --shell /usr/sbin/nologin "$SVC_USER"
 mkdir -p "$DATA_DIR"
+# The code is owned by $SVC_USER; tell git (run here as root) that the folder is trusted.
+git config --global --get-all safe.directory | grep -qx "$APP_DIR" || git config --global --add safe.directory "$APP_DIR"
 if [ -d "$APP_DIR/.git" ]; then
 	git -C "$APP_DIR" fetch --quiet origin "$BRANCH"
 	git -C "$APP_DIR" checkout --quiet "$BRANCH"
