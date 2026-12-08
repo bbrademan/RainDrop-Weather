@@ -2,18 +2,25 @@
 # ViriDrop weather server: one-time setup for a fresh Ubuntu 24.04 DigitalOcean Droplet.
 #
 # Run as root on the Droplet:
-#   curl -fsSL https://raw.githubusercontent.com/bbrademan/RainDrop-Weather/xweather/deploy/setup-droplet.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/bbrademan/ViriDrop-Weather/master/deploy/setup-droplet.sh | bash
 #
 # Safe to run again: it updates the code, rebuilds and restarts the service.
 set -euo pipefail
 
 # One or more host names, comma-separated (Caddy gets an HTTPS certificate for each).
 DOMAIN="${DOMAIN:-weather.viridrop.com, weather.visual-av.com}"
-REPO="${REPO:-https://github.com/bbrademan/RainDrop-Weather.git}"
-BRANCH="${BRANCH:-xweather}"
-APP_DIR=/opt/raindrop-weather
-DATA_DIR=/var/lib/raindrop-weather
-SVC_USER=raindrop
+REPO="${REPO:-https://github.com/bbrademan/ViriDrop-Weather.git}"
+BRANCH="${BRANCH:-master}"
+APP_DIR=/opt/viridrop-weather
+DATA_DIR=/var/lib/viridrop-weather
+SVC_USER=viridrop
+SVC=viridrop-weather
+HOST_NAME="${HOST_NAME:-viridrop-droplet}"
+# Names used before the 2026-12-08 rename to ViriDrop; cleaned up below if present.
+OLD_SVC=raindrop-weather
+OLD_APP_DIR=/opt/raindrop-weather
+OLD_DATA_DIR=/var/lib/raindrop-weather
+OLD_USER=raindrop
 
 step() { printf '\n=== %s ===\n' "$1"; }
 [ "$(id -u)" -eq 0 ] || { echo "Run this as root."; exit 1; }
@@ -66,7 +73,7 @@ npm ci --no-audit --no-fund
 npm run build
 if [ ! -f "$APP_DIR/.env" ]; then
 	cat > "$APP_DIR/.env" <<EOF
-# RainDrop weather server settings
+# ViriDrop weather server settings
 HOST=127.0.0.1
 PORT=3000
 LOG_LEVEL=info
@@ -81,9 +88,30 @@ chown -R "$SVC_USER:$SVC_USER" "$APP_DIR" "$DATA_DIR"
 chmod 600 "$APP_DIR/.env"
 
 step "7/8 Services"
-cat > /etc/systemd/system/raindrop-weather.service <<EOF
+# Move off the old RainDrop names (one time): stop the old service before the new one takes port 3000.
+if [ -f "/etc/systemd/system/$OLD_SVC.service" ]; then
+	echo "Retiring the old $OLD_SVC service"
+	systemctl disable --now "$OLD_SVC" || true
+	rm -f "/etc/systemd/system/$OLD_SVC.service"
+fi
+if [ -d "$OLD_DATA_DIR" ]; then
+	cp -an "$OLD_DATA_DIR/." "$DATA_DIR/" 2>/dev/null || true
+	chown -R "$SVC_USER:$SVC_USER" "$DATA_DIR"
+	rm -rf "$OLD_DATA_DIR"
+fi
+rm -rf "$OLD_APP_DIR"
+id -u "$OLD_USER" >/dev/null 2>&1 && userdel "$OLD_USER" || true
+git config --global --unset-all safe.directory "^$OLD_APP_DIR\$" >/dev/null 2>&1 || true
+if [ "$(hostname)" != "$HOST_NAME" ]; then
+	old_host="$(hostname)"
+	hostnamectl set-hostname "$HOST_NAME"
+	sed -i "s/\b$old_host\b/$HOST_NAME/g" /etc/hosts
+	echo "Hostname changed from $old_host to $HOST_NAME"
+fi
+
+cat > /etc/systemd/system/$SVC.service <<EOF
 [Unit]
-Description=RainDrop weather server
+Description=ViriDrop weather server
 After=network-online.target
 Wants=network-online.target
 
@@ -108,8 +136,8 @@ $DOMAIN {
 }
 EOF
 systemctl daemon-reload
-systemctl enable --now raindrop-weather
-systemctl restart raindrop-weather
+systemctl enable --now "$SVC"
+systemctl restart "$SVC"
 systemctl reload caddy || systemctl restart caddy
 
 step "8/8 Firewall (SSH, HTTP, HTTPS only)"
@@ -124,8 +152,8 @@ sleep 3
 if curl -fsS -m 10 "http://127.0.0.1:3000/" >/dev/null 2>&1 || curl -sS -m 10 -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000/" | grep -qv '^000$'; then
 	echo "Weather server is running on port 3000."
 else
-	echo "Weather server did not answer. See: journalctl -u raindrop-weather -n 50"
+	echo "Weather server did not answer. See: journalctl -u $SVC -n 50"
 fi
 echo
 echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN"
-echo "Logs: journalctl -u raindrop-weather -f      Caddy: journalctl -u caddy -n 50"
+echo "Logs: journalctl -u $SVC -f      Caddy: journalctl -u caddy -n 50"

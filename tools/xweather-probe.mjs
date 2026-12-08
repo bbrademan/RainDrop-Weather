@@ -3,7 +3,7 @@
 // Saves the raw responses (with credentials removed) to probe-output/ so the provider
 // can be checked against real data. Costs 9 Xweather accesses.
 //
-// Usage (from the RainDrop-Weather folder):
+// Usage (from the ViriDrop-Weather folder):
 //   node tools/xweather-probe.mjs [lat,lon]
 // The key is read from the XWEATHER_API_KEY environment variable, or from a file named
 // xweather.key in this folder containing CLIENT_ID:CLIENT_SECRET (git ignores that file).
