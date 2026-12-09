@@ -27,6 +27,17 @@ FW_DOMAIN="${FW_DOMAIN-firmware.viridrop.com}"
 FW_REPO="${FW_REPO:-https://github.com/bbrademan/ViriDrop-Releases.git}"
 FW_BRANCH="${FW_BRANCH:-main}"
 FW_SRC=/opt/viridrop-releases
+# Remote access relay (OpenThings request proxy, GPL v3). Controllers keep a websocket open to
+# ws://$RELAY_DOMAIN/socket/v1; the app reaches them at https://$RELAY_DOMAIN/forward/v1/<token>/...
+# Set RELAY_DOMAIN="" to skip.
+RELAY_DOMAIN="${RELAY_DOMAIN-cloud.viridrop.com}"
+RELAY_REPO="${RELAY_REPO:-https://github.com/OpenThingsIO/OpenThings-Framework-Request-Proxy.git}"
+RELAY_COMMIT="${RELAY_COMMIT:-ab1af364053da7028d03d6f660ca3b056748d77d}"  # tested version (2026-11-24)
+RELAY_DIR=/opt/viridrop-relay
+RELAY_SVC=viridrop-relay
+RELAY_CONF=/etc/viridrop-relay
+RELAY_HTTP_PORT=3100
+RELAY_WS_PORT=3101
 # Names used before the 2026-12-08 rename to ViriDrop; cleaned up below if present.
 OLD_SVC=raindrop-weather
 OLD_APP_DIR=/opt/raindrop-weather
@@ -160,6 +171,81 @@ EOF
 	fi
 fi
 
+step "6d/8 Remote access relay"
+RELAY_READY=0
+if [ -n "$RELAY_DOMAIN" ]; then
+	git config --global --get-all safe.directory | grep -qx "$RELAY_DIR" || git config --global --add safe.directory "$RELAY_DIR"
+	[ -d "$RELAY_DIR/.git" ] || git clone --quiet "$RELAY_REPO" "$RELAY_DIR"
+	git -C "$RELAY_DIR" fetch --quiet origin
+	git -C "$RELAY_DIR" checkout --quiet --force "$RELAY_COMMIT"
+	( cd "$RELAY_DIR" && npm ci --no-audit --no-fund --loglevel=error && npm run build --silent )
+	chown -R "$SVC_USER:$SVC_USER" "$RELAY_DIR"
+
+	# Device keys (one per line, "OT" + 30 hex). They are secrets: root and the service only.
+	mkdir -p "$RELAY_CONF"
+	touch "$RELAY_CONF/device-keys"
+	chown "root:$SVC_USER" "$RELAY_CONF" "$RELAY_CONF/device-keys"
+	chmod 750 "$RELAY_CONF"; chmod 640 "$RELAY_CONF/device-keys"
+
+	# viridrop-new-key: make a key for one controller, allow it, and print it.
+	cat > /usr/local/bin/viridrop-new-key <<EOF
+#!/usr/bin/env bash
+# Usage: viridrop-new-key [note]   e.g. viridrop-new-key "bench C6"
+set -euo pipefail
+key="OT\$(openssl rand -hex 15)"
+echo "\$key  # \${1:-controller} \$(date +%F)" >> $RELAY_CONF/device-keys
+systemctl restart $RELAY_SVC
+echo
+echo "New controller key (enter it in the app: Edit Options > Integrations > OTC > Token):"
+echo
+echo "    \$key"
+echo
+EOF
+	# viridrop-list-keys: show the allowed keys and their notes.
+	cat > /usr/local/bin/viridrop-list-keys <<EOF
+#!/usr/bin/env bash
+cat $RELAY_CONF/device-keys
+EOF
+	chmod 755 /usr/local/bin/viridrop-new-key /usr/local/bin/viridrop-list-keys
+
+	# Starts the relay with the keys from the file (text after "#" is a note).
+	cat > "$RELAY_CONF/start.sh" <<EOF
+#!/usr/bin/env bash
+keys=\$(sed 's/#.*//; s/[[:space:]]//g' $RELAY_CONF/device-keys | grep -E '^OT[0-9A-Fa-f]{30}\$' | paste -sd, -)
+# The relay refuses to start with no keys; a placeholder that no controller can match keeps it up.
+export DEVICE_KEYS="\${keys:-none-yet}"
+exec /usr/bin/node $RELAY_DIR/dist/index.cjs
+EOF
+	chown "root:$SVC_USER" "$RELAY_CONF/start.sh"; chmod 750 "$RELAY_CONF/start.sh"
+
+	cat > /etc/systemd/system/$RELAY_SVC.service <<EOF
+[Unit]
+Description=ViriDrop remote access relay (OpenThings request proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=$SVC_USER
+WorkingDirectory=$RELAY_DIR
+ExecStart=$RELAY_CONF/start.sh
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=AUTHENTICATION_PLUGIN=EnvironmentVariableAuthenticationPlugin
+Environment=HOST=127.0.0.1
+Environment=HTTP_PORT=$RELAY_HTTP_PORT
+Environment=WEBSOCKET_PORT=$RELAY_WS_PORT
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+	git -C "$RELAY_DIR" log --oneline -1
+	RELAY_READY=1
+fi
+
 step "7/8 Services"
 # Move off the old RainDrop names (one time): stop the old service before the new one takes port 3000.
 if [ -f "/etc/systemd/system/$OLD_SVC.service" ]; then
@@ -243,8 +329,30 @@ $FW_DOMAIN {
 }
 EOF
 fi
+if [ "$RELAY_READY" = 1 ]; then
+	cat >> /etc/caddy/Caddyfile <<EOF
+
+# Remote access. Controllers connect here with a plain websocket on port 80 (the stock
+# OpenThings firmware library has no TLS yet); everything else is redirected to HTTPS.
+http://$RELAY_DOMAIN {
+	@socket path /socket/v1*
+	reverse_proxy @socket 127.0.0.1:$RELAY_WS_PORT
+	redir https://{host}{uri} 308
+}
+# The app reaches a controller at https://$RELAY_DOMAIN/forward/v1/<token>/<command>.
+$RELAY_DOMAIN {
+	@socket path /socket/v1*
+	reverse_proxy @socket 127.0.0.1:$RELAY_WS_PORT
+	reverse_proxy 127.0.0.1:$RELAY_HTTP_PORT
+}
+EOF
+fi
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 systemctl daemon-reload
+if [ "$RELAY_READY" = 1 ]; then
+	systemctl enable --now "$RELAY_SVC"
+	systemctl restart "$RELAY_SVC"
+fi
 systemctl enable --now "$SVC"
 systemctl restart "$SVC"
 systemctl reload caddy || systemctl restart caddy
@@ -264,5 +372,13 @@ else
 	echo "Weather server did not answer. See: journalctl -u $SVC -n 50"
 fi
 echo
-echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN${UI_DOMAIN:+, $UI_DOMAIN}$( [ "$FW_READY" = 1 ] && echo ", $FW_DOMAIN")"
+if [ "$RELAY_READY" = 1 ]; then
+	sleep 2
+	if systemctl is-active --quiet "$RELAY_SVC"; then
+		echo "Remote access relay is running ($(grep -cE '^OT' "$RELAY_CONF/device-keys" || true) controller key(s)). Add one with: viridrop-new-key \"name\""
+	else
+		echo "Remote access relay did not start. See: journalctl -u $RELAY_SVC -n 50"
+	fi
+fi
+echo "Done. In a minute or two, each of these should answer over HTTPS with a valid certificate: $DOMAIN${UI_DOMAIN:+, $UI_DOMAIN}$( [ "$FW_READY" = 1 ] && echo ", $FW_DOMAIN")$( [ "$RELAY_READY" = 1 ] && echo ", $RELAY_DOMAIN")"
 echo "Logs: journalctl -u $SVC -f      Caddy: journalctl -u caddy -n 50"
