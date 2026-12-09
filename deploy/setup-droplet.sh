@@ -334,16 +334,23 @@ if [ "$RELAY_READY" = 1 ]; then
 
 # Remote access. Controllers connect here with a plain websocket on port 80 (the stock
 # OpenThings firmware library has no TLS yet); everything else is redirected to HTTPS.
+# (handle blocks: Caddy would otherwise run redir before reverse_proxy.)
 http://$RELAY_DOMAIN {
-	@socket path /socket/v1*
-	reverse_proxy @socket 127.0.0.1:$RELAY_WS_PORT
-	redir https://{host}{uri} 308
+	handle /socket/v1* {
+		reverse_proxy 127.0.0.1:$RELAY_WS_PORT
+	}
+	handle {
+		redir https://{host}{uri} 308
+	}
 }
 # The app reaches a controller at https://$RELAY_DOMAIN/forward/v1/<token>/<command>.
 $RELAY_DOMAIN {
-	@socket path /socket/v1*
-	reverse_proxy @socket 127.0.0.1:$RELAY_WS_PORT
-	reverse_proxy 127.0.0.1:$RELAY_HTTP_PORT
+	handle /socket/v1* {
+		reverse_proxy 127.0.0.1:$RELAY_WS_PORT
+	}
+	handle {
+		reverse_proxy 127.0.0.1:$RELAY_HTTP_PORT
+	}
 }
 EOF
 fi
