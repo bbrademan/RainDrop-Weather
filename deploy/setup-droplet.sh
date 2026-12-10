@@ -306,6 +306,8 @@ Description=Restart the relay to load changed controller keys
 Type=oneshot
 ExecStart=/bin/systemctl restart $RELAY_SVC
 EOF
+	# Load the unit files now, so a key change during setup doesn't restart an outdated unit.
+	systemctl daemon-reload
 	git -C "$RELAY_DIR" log --oneline -1
 	RELAY_READY=1
 fi
