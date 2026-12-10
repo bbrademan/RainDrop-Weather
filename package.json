@@ -1,9 +1,9 @@
 {
-  "name": "os-weather-service",
-  "description": "OpenSprinkler Weather Service",
+  "name": "viridrop-weather",
+  "description": "ViriDrop Weather Service (based on the OpenSprinkler Weather Service)",
   "license": "AGPL-3.0-or-later",
   "version": "3.2.0",
-  "repository": "https://github.com/OpenSprinkler/OpenSprinkler-Weather",
+  "repository": "https://github.com/bbrademan/ViriDrop-Weather",
   "engines": {
     "node": ">=24"
   },

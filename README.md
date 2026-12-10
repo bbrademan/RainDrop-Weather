@@ -1,23 +1,23 @@
-# OpenSprinkler Weather Service
+# ViriDrop Weather Service
 
-[![Docker](https://github.com/OpenSprinkler/OpenSprinkler-Weather/actions/workflows/build-ci.yml/badge.svg)](https://github.com/OpenSprinkler/OpenSprinkler-Weather/actions/workflows/build-ci.yml)
+The ViriDrop Weather Service supplies weather data, time-zone and sunrise/sunset information, watering adjustments, and weather-based restrictions to ViriDrop controllers. It runs at https://weather.viridrop.com and supports Xweather (each owner's own key), other public weather providers and locally streamed personal weather station (PWS) data.
 
-The OpenSprinkler Weather Service supplies weather data, time-zone and sunrise/sunset information, watering adjustments, and weather-based restrictions to OpenSprinkler controllers. It supports multiple public weather providers and locally streamed personal weather station (PWS) data.
+It is a fork of the [OpenSprinkler Weather Service](https://github.com/OpenSprinkler/OpenSprinkler-Weather), and stays compatible with OpenSprinkler controllers. The same repository also deploys the ViriDrop Droplet: see [deploy/setup-droplet.sh](deploy/setup-droplet.sh) (weather server, web app at ui.viridrop.com, firmware releases at firmware.viridrop.com, remote access relay and key service at cloud.viridrop.com).
 
 - [Configuration reference](docs/configuration.md)
 - [HTTP API reference](docs/api.md)
 - [ETo adjustment and baseline setup](docs/eto-adjustment.md)
 - [Local service and PWS setup](docs/local-installation.md)
 - [Testing and release checks](docs/weather-testing.md)
-- [OpenSprinkler weather-adjustment guide](https://openthings.freshdesk.com/support/solutions/articles/5000823370-use-weather-adjustments)
+- [Weather-adjustment guide (OpenSprinkler)](https://openthings.freshdesk.com/support/solutions/articles/5000823370-use-weather-adjustments)
 
 ## Quick Start
 
 Use Node.js 24 LTS. With NVM, `nvm use` selects the version declared in `.nvmrc`. Clone the repository, install the locked dependencies, and build the service:
 
 ```bash
-git clone https://github.com/OpenSprinkler/OpenSprinkler-Weather.git
-cd OpenSprinkler-Weather
+git clone https://github.com/bbrademan/ViriDrop-Weather.git
+cd ViriDrop-Weather
 npm ci
 npm run build
 ```
@@ -99,13 +99,12 @@ Live-provider and deployed-server comparison tests are documented in [Weather Se
 
 ## License and Support
 
-OpenSprinkler Weather Service is licensed under the GNU Affero General Public
+ViriDrop Weather Service, like the OpenSprinkler Weather Service it is based on, is licensed under the GNU Affero General Public
 License, version 3 or (at your option) any later version
 (`AGPL-3.0-or-later`). See [LICENSE](LICENSE) for the full license text.
 
 Third-party dependencies and weather datasets remain subject to their respective
 licenses and terms.
 
-- [OpenSprinkler](https://opensprinkler.com)
-- [Support](https://openthings.freshdesk.com/support/home)
-- [Releases](https://github.com/OpenSprinkler/OpenSprinkler-Weather/releases)
+- [ViriDrop issues](https://github.com/bbrademan/ViriDrop-Weather/issues)
+- Upstream: [OpenSprinkler](https://opensprinkler.com), [OpenSprinkler-Weather releases](https://github.com/OpenSprinkler/OpenSprinkler-Weather/releases)
