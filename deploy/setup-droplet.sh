@@ -38,6 +38,10 @@ RELAY_SVC=viridrop-relay
 RELAY_CONF=/etc/viridrop-relay
 RELAY_HTTP_PORT=3100
 RELAY_WS_PORT=3101
+# Key service (registers controllers' keys; lets a controller replace its key): /keys/* on RELAY_DOMAIN.
+KEYS_SVC=viridrop-keys
+KEYS_PORT=3102
+KEYS_DATA=/var/lib/viridrop-relay
 # Names used before the 2026-12-08 rename to ViriDrop; cleaned up below if present.
 OLD_SVC=raindrop-weather
 OLD_APP_DIR=/opt/raindrop-weather
@@ -187,6 +191,23 @@ if [ -n "$RELAY_DOMAIN" ]; then
 	chown "root:$SVC_USER" "$RELAY_CONF" "$RELAY_CONF/device-keys"
 	chmod 750 "$RELAY_CONF"; chmod 640 "$RELAY_CONF/device-keys"
 
+	# Key service data (registry.json + registry-keys) and the admin token used by the
+	# factory provisioning tool. The token never leaves the Droplet except to the owner's PC.
+	mkdir -p "$KEYS_DATA"
+	chown "$SVC_USER:$SVC_USER" "$KEYS_DATA"; chmod 750 "$KEYS_DATA"
+	touch "$KEYS_DATA/registry-keys"; chown "$SVC_USER:$SVC_USER" "$KEYS_DATA/registry-keys"; chmod 640 "$KEYS_DATA/registry-keys"
+	if [ ! -s "$RELAY_CONF/admin-token" ]; then
+		openssl rand -hex 32 > "$RELAY_CONF/admin-token"
+		echo "Created a new key-service admin token (show it with: viridrop-admin-token)"
+	fi
+	chown "root:$SVC_USER" "$RELAY_CONF/admin-token"; chmod 640 "$RELAY_CONF/admin-token"
+	cat > /usr/local/bin/viridrop-admin-token <<EOF
+#!/usr/bin/env bash
+# The token the factory provisioning tool uses to register new controllers. Keep it secret.
+cat $RELAY_CONF/admin-token
+EOF
+	chmod 700 /usr/local/bin/viridrop-admin-token
+
 	# viridrop-new-key: make a key for one controller, allow it, and print it.
 	cat > /usr/local/bin/viridrop-new-key <<EOF
 #!/usr/bin/env bash
@@ -204,14 +225,17 @@ EOF
 	# viridrop-list-keys: show the allowed keys and their notes.
 	cat > /usr/local/bin/viridrop-list-keys <<EOF
 #!/usr/bin/env bash
+echo "# Keys added by hand (viridrop-new-key):"
 cat $RELAY_CONF/device-keys
+echo "# Registered controllers (factory provisioning; key per device):"
+node -e 'const r=JSON.parse(require("fs").readFileSync("$KEYS_DATA/registry.json","utf8"));for(const [d,v] of Object.entries(r.devices))console.log(v.key+"  # "+d+" "+(v.note||"")+" "+(v.rotated||v.registered))' 2>/dev/null || true
 EOF
 	chmod 755 /usr/local/bin/viridrop-new-key /usr/local/bin/viridrop-list-keys
 
 	# Starts the relay with the keys from the file (text after "#" is a note).
 	cat > "$RELAY_CONF/start.sh" <<EOF
 #!/usr/bin/env bash
-keys=\$(sed 's/#.*//; s/[[:space:]]//g' $RELAY_CONF/device-keys | grep -E '^OT[0-9A-Fa-f]{30}\$' | paste -sd, -)
+keys=\$(cat $RELAY_CONF/device-keys $KEYS_DATA/registry-keys 2>/dev/null | sed 's/#.*//; s/[[:space:]]//g' | grep -E '^OT[0-9A-Fa-f]{30}\$' | sort -u | paste -sd, -)
 # The relay refuses to start with no keys; a placeholder that no controller can match keeps it up.
 export DEVICE_KEYS="\${keys:-none-yet}"
 exec /usr/bin/node $RELAY_DIR/dist/index.cjs
@@ -241,6 +265,46 @@ PrivateTmp=true
 
 [Install]
 WantedBy=multi-user.target
+EOF
+	cat > /etc/systemd/system/$KEYS_SVC.service <<EOF
+[Unit]
+Description=ViriDrop key service (controller keys for remote access)
+After=network-online.target
+
+[Service]
+User=$SVC_USER
+ExecStart=/usr/bin/node $APP_DIR/deploy/keys/viridrop-keys.mjs
+Restart=always
+RestartSec=5
+Environment=KEYS_PORT=$KEYS_PORT
+Environment=KEYS_DATA_DIR=$KEYS_DATA
+Environment=KEYS_ADMIN_TOKEN_FILE=$RELAY_CONF/admin-token
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+	# Restart the relay whenever the registered key list changes.
+	cat > /etc/systemd/system/viridrop-relay-reload.path <<EOF
+[Unit]
+Description=Reload the relay when controller keys change
+
+[Path]
+PathChanged=$KEYS_DATA/registry-keys
+Unit=viridrop-relay-reload.service
+
+[Install]
+WantedBy=multi-user.target
+EOF
+	cat > /etc/systemd/system/viridrop-relay-reload.service <<EOF
+[Unit]
+Description=Restart the relay to load changed controller keys
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart $RELAY_SVC
 EOF
 	git -C "$RELAY_DIR" log --oneline -1
 	RELAY_READY=1
@@ -348,6 +412,9 @@ $RELAY_DOMAIN {
 	handle /socket/v1* {
 		reverse_proxy 127.0.0.1:$RELAY_WS_PORT
 	}
+	handle /keys/* {
+		reverse_proxy 127.0.0.1:$KEYS_PORT
+	}
 	handle {
 		reverse_proxy 127.0.0.1:$RELAY_HTTP_PORT
 	}
@@ -359,6 +426,8 @@ systemctl daemon-reload
 if [ "$RELAY_READY" = 1 ]; then
 	systemctl enable --now "$RELAY_SVC"
 	systemctl restart "$RELAY_SVC"
+	systemctl enable --now "$KEYS_SVC" viridrop-relay-reload.path
+	systemctl restart "$KEYS_SVC"
 fi
 systemctl enable --now "$SVC"
 systemctl restart "$SVC"

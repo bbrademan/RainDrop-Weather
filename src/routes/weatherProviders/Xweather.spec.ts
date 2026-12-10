@@ -2,7 +2,7 @@ import { expect } from "chai";
 import fs from "fs";
 import path from "path";
 import MockDate from "mockdate";
-import XweatherProvider, { parseXweatherKey, xweatherIconToOWM } from "./Xweather";
+import XweatherProvider, { parseXweatherKey, verifyXweatherKey, xweatherIconToOWM } from "./Xweather";
 import { GeoCoordinates, WeatherData, WateringData } from "../../types";
 import { CodedError, ErrorCode } from "../../errors";
 import { localTime, getTZ } from "../weather";
@@ -176,5 +176,34 @@ describe("Xweather provider", () => {
 		expect(weather.forecast).to.have.length(2);
 		expect(weather.forecast[1].icon).to.equal("01d");
 		expect(weather.attribution?.name).to.equal("Xweather");
+	});
+});
+
+describe("verifyXweatherKey", () => {
+	let originalFetch: typeof globalThis.fetch;
+	beforeEach(() => { originalFetch = globalThis.fetch; });
+	afterEach(() => { globalThis.fetch = originalFetch; });
+
+	it("rejects a key that is not CLIENT_ID:CLIENT_SECRET without calling Xweather", async () => {
+		let called = false;
+		globalThis.fetch = (async () => { called = true; return jsonResponse({}); }) as any;
+		expect(await verifyXweatherKey("not a key")).to.deep.equal({ ok: false, reason: "format" });
+		expect(called).to.equal(false);
+	});
+
+	it("accepts a key when Xweather answers", async () => {
+		let requested = "";
+		globalThis.fetch = (async (url: any) => {
+			requested = String(url);
+			return jsonResponse({ success: true, error: null, response: [{ periods: [{}] }] });
+		}) as any;
+		expect(await verifyXweatherKey("clientid123:secretABC_456")).to.deep.equal({ ok: true });
+		expect(requested).to.contain("/conditions/");
+		expect(requested).to.contain("client_id=clientid123");
+	});
+
+	it("reports a key Xweather refuses", async () => {
+		globalThis.fetch = (async () => jsonResponse({ success: false, error: { code: "invalid_client" } })) as any;
+		expect(await verifyXweatherKey("clientid123:secretABC_456")).to.deep.equal({ ok: false, reason: "rejected" });
 	});
 });

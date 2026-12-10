@@ -7,6 +7,7 @@ import cors from "cors";
 import { getWateringData, getWeatherData, getWeatherSensorData } from "./routes/weather";
 import { captureWUStream, flushLocalObservations } from "./routes/weatherProviders/local";
 import { getBaselineETo } from "./routes/baselineETo";
+import { verifyKey } from "./routes/verifyKey";
 import {default as packageJson} from "../package.json";
 import { pinoHttp } from "pino-http";
 import { pino, LevelWithSilent } from "pino";
@@ -72,6 +73,10 @@ if ( pws === "WU" ) {
 app.get( "/", function( req, res ) {
 	res.send( packageJson.description + " v" + packageJson.version );
 } );
+
+// ViriDrop: the app's "Verify" button checks a weather key from here (/verifyKey?provider=XW&key=...)
+app.options( /verifyKey/, cors() );
+app.get( /verifyKey/, cors(), verifyKey );
 
 // Handle requests matching /baselineETo
 app.options( /baselineETo/, cors() );

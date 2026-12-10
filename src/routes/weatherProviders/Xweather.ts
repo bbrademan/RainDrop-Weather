@@ -47,6 +47,35 @@ export function xweatherIconToOWM(icon: string | undefined): string {
 	return "01" + suffix;
 }
 
+/**
+ * Checks an owner's Xweather key with one small, uncached request (current conditions at a fixed
+ * point). Used by the app's "Verify" button through /verifyKey, so the check runs from this
+ * server, the same way the controller's weather requests do.
+ */
+export async function verifyXweatherKey(key: string): Promise<{ ok: boolean; reason?: string }> {
+	let credentials: XweatherCredentials;
+	try {
+		credentials = parseXweatherKey(key);
+	} catch {
+		return { ok: false, reason: "format" };
+	}
+	const url = `${API_BASE}/conditions/30.27,-97.74?plimit=1` +
+		`&client_id=${encodeURIComponent(credentials.clientId)}` +
+		`&client_secret=${encodeURIComponent(credentials.clientSecret)}`;
+	let body: any;
+	try {
+		body = await httpJSONRequest(url);
+	} catch {
+		return { ok: false, reason: "rejected" };
+	}
+	if (body && body.success !== false && body.response) return { ok: true };
+	const code = body?.error?.code;
+	if (code === "invalid_client" || code === "unauthorized_client" || code === "unauthorized") {
+		return { ok: false, reason: "rejected" };
+	}
+	return { ok: false, reason: code || "unavailable" };
+}
+
 function firstResponse(body: any): any {
 	if (!body || body.success === false) {
 		const code = body?.error?.code;
