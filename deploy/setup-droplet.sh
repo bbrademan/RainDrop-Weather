@@ -364,6 +364,26 @@ EOF
 # (ViriDrop-UI: npm run publish-app), kept current by the 5-minute releases sync.
 NEW_APP_ROOT="$FW_SRC/app"
 if [ -n "$UI_DOMAIN" ] && [ "$FW_READY" = 1 ] && [ -f "$NEW_APP_ROOT/index.html" ]; then
+	# The classic app registered a service worker at /sw.js that keeps showing phones its cached
+	# pages. Replace it with one that clears those caches, removes itself and reloads the page, so
+	# phones get the new app. (The classic app at /classic/ registers /sw.js too; for it the worker
+	# just removes itself without reloading, so there is no loop.)
+	SW_RESET_ROOT=/var/www/viridrop-sw-reset
+	mkdir -p "$SW_RESET_ROOT"
+	cat > "$SW_RESET_ROOT/sw.js" <<'SWEOF'
+// ViriDrop: retires the classic app's service worker (see deploy/setup-droplet.sh).
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+	event.waitUntil((async () => {
+		for (const key of await caches.keys()) await caches.delete(key);
+		await self.registration.unregister();
+		for (const client of await self.clients.matchAll({ type: "window" })) {
+			if (!new URL(client.url).pathname.startsWith("/classic/")) client.navigate(client.url);
+		}
+	})());
+});
+SWEOF
+	chmod -R a+rX "$SW_RESET_ROOT"
 	cat >> /etc/caddy/Caddyfile <<EOF
 
 # ViriDrop apps. https://$UI_DOMAIN/ is the new app (shared links and QR labels open it);
@@ -381,7 +401,13 @@ $UI_DOMAIN {
 		root * $UI_ROOT
 		file_server
 	}
-	@classic path /js/* /css/* /img/* /vendor-js/* /locale/* /res/* /manifest.json /sw.js /map.html
+	@swReset path /sw.js
+	handle @swReset {
+		header Cache-Control "no-cache, max-age=0, must-revalidate"
+		root * $SW_RESET_ROOT
+		file_server
+	}
+	@classic path /js/* /css/* /img/* /vendor-js/* /locale/* /res/* /manifest.json /map.html
 	handle @classic {
 		root * $UI_ROOT
 		file_server
