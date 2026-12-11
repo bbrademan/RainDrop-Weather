@@ -360,10 +360,51 @@ $DOMAIN {
 	reverse_proxy 127.0.0.1:3000
 }
 EOF
-if [ -n "$UI_DOMAIN" ]; then
+# The new ViriDrop app: built files published into the releases repo's app/ folder
+# (ViriDrop-UI: npm run publish-app), kept current by the 5-minute releases sync.
+NEW_APP_ROOT="$FW_SRC/app"
+if [ -n "$UI_DOMAIN" ] && [ "$FW_READY" = 1 ] && [ -f "$NEW_APP_ROOT/index.html" ]; then
+	cat >> /etc/caddy/Caddyfile <<EOF
+
+# ViriDrop apps. https://$UI_DOMAIN/ is the new app (shared links and QR labels open it);
+# /classic/ is the classic app. The classic loader's own paths (/js/home.js, which older
+# controllers load cross-origin, and its hashed /assets/<hash>/ folder) stay at the root.
+$UI_DOMAIN {
+	encode gzip
+	header Access-Control-Allow-Origin *
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@entry not path /assets/*
+	header @entry Cache-Control "no-cache, max-age=0, must-revalidate"
+	redir /classic /classic/
+	handle_path /classic/* {
+		root * $UI_ROOT
+		file_server
+	}
+	@classic path /js/* /css/* /img/* /vendor-js/* /locale/* /res/* /manifest.json /sw.js /map.html
+	handle @classic {
+		root * $UI_ROOT
+		file_server
+	}
+	@classicAssets path_regexp ^/assets/[0-9a-f]{20}/
+	handle @classicAssets {
+		root * $UI_ROOT
+		file_server
+	}
+	handle {
+		root * $NEW_APP_ROOT
+		@hidden path /README*
+		respond @hidden 404
+		try_files {path} /index.html
+		file_server
+	}
+}
+EOF
+elif [ -n "$UI_DOMAIN" ]; then
 	cat >> /etc/caddy/Caddyfile <<EOF
 
 # ViriDrop web app, loaded cross-origin by each controller's home page.
+# (The new app takes over the root once $NEW_APP_ROOT/index.html exists; re-run this script then.)
 $UI_DOMAIN {
 	encode gzip
 	root * $UI_ROOT
@@ -383,7 +424,7 @@ if [ "$FW_READY" = 1 ]; then
 # reads the catalog and binaries cross-origin; the controller verifies the signature.
 $FW_DOMAIN {
 	root * $FW_SRC
-	@hidden path /.git* /README* /LICENSE*
+	@hidden path /.git* /README* /LICENSE* /app /app/*
 	respond @hidden 404
 	header Access-Control-Allow-Origin *
 	header Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
